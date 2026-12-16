@@ -1,0 +1,225 @@
+/* ==========================================
+   gallery.css - 广告/商业/活动页面通用图库样式
+   ========================================== */
+
+.ad-section {
+    margin: 80px 0;
+    scroll-margin-top: 100px;
+    box-sizing: border-box;
+}
+
+.ad-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.ad-header h2 {
+    font-size: 2rem;
+    color: #1e4a6e;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.ad-header p {
+    color: #6c86a3;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* 轮播图容器 */
+.ad-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 主图展示区 */
+.ad-main-image-wrapper {
+    width: 100%;
+    min-height: 300px;
+    background-color: #f8f9fa;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f8;
+    padding: 10px;
+    cursor: zoom-in;
+    box-sizing: border-box;
+}
+
+.ad-main-image {
+    max-width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+/* 底部缩略图：单行横向滑动 */
+.ad-thumbnails {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    justify-content: safe center;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ad-thumb {
+    flex: 0 0 auto;
+    width: 100px;
+    height: 70px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+    background-color: #f8f9fa;
+    opacity: 0.6;
+}
+
+.ad-thumb:hover {
+    opacity: 1;
+}
+
+.ad-thumb.active {
+    border-color: #42A3B6;
+    opacity: 1;
+}
+
+.ad-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 100000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 100001;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    border: none;
+    z-index: 100001;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+/* 手机端 */
+@media (max-width: 768px) {
+    .ad-main-image-wrapper {
+        min-height: 200px;
+        padding: 8px;
+    }
+
+    .ad-main-image {
+        max-height: 400px;
+    }
+
+    .ad-thumb {
+        width: 80px;
+        height: 55px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+}
+
+/* 防止手机端三个页面整体偏右 */
+@media (max-width: 900px) {
+    .ad-section {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .ad-carousel {
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ad-thumbnails {
+        width: 100%;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+	/* 缩略图横向滚动条：变细变淡 */
+	.ad-thumbnails::-webkit-scrollbar {
+	    height: 3px;
+	}
+	
+	.ad-thumbnails::-webkit-scrollbar-track {
+	    background: transparent;
+	}
+	
+	.ad-thumbnails::-webkit-scrollbar-thumb {
+	    background: rgba(220, 220, 220, 0.2); 
+	    border-radius: 999px;
+	}
+	
+}
