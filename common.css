@@ -58,6 +58,10 @@
     transition: 0.2s;
     font-size: 0.95rem;
 }
+.nav-item > a .nav-arrow {
+    display: none;/* 默认隐藏箭头 */
+}
+
 .nav-item > a:hover,
 .nav-item.active > a {
     color: #c73b2b;
@@ -151,6 +155,7 @@
     border: none;
     font-size: 1.6rem;
     cursor: pointer;
+	color: #42A3B6;
 }
 
 /* 页脚样式 - 确保左右有内边距，内容不靠边 */
@@ -186,8 +191,15 @@
         transform: translateX(-50%);
     }
 }
-@media (max-width: 900px) {
-    .nav-menu {
+
+/* @media (max-width: 900px) { */
+	 /* 导航栏本身允许纵向滚动，防止内容多时卡死 */
+    /* .main-navbar {
+        max-height: 100vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    } */
+    /* .nav-menu {
         display: none;
         width: 100%;
         flex-direction: column;
@@ -218,5 +230,120 @@
     }
     .container {
         padding: 0 20px;   /* 移动端减小内边距 */
+  /*  } */
+/* } */
+@media (max-width: 900px) {
+    /* 导航栏允许滚动，防止内容过多卡死 */
+    .main-navbar {
+        max-height: 100vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: white;
+        padding: 16px;
+        border-radius: 16px;
+        gap: 10px;
+        box-sizing: border-box;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 10px;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .mobile-toggle {
+        display: block;
+        color: #42A3B6;
+    }
+
+    .nav-item {
+        width: 100%;
+        z-index: auto;
+    }
+
+    .nav-item > a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 4px;
+        box-sizing: border-box;
+    }
+
+    /* 手机端显示展开箭头 */
+    .nav-item > a .nav-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        color: #42A3B6;
+        transition: transform 0.2s;
+    }
+
+    /* 展开时箭头旋转180度 */
+    .nav-item.mega-open > a .nav-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* 手机端下拉菜单改流式布局，默认隐藏 */
+    .mega-menu {
+        position: static !important;
+        width: 100% !important;
+        transform: none !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 8px 0 8px 12px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: none;
+        box-sizing: border-box;
+        z-index: auto !important;
+    }
+
+    /* 只有加了 mega-open 才展开 */
+    .nav-item.mega-open > .mega-menu {
+        display: block !important;
+    }
+
+    /* 禁用手机端 hover 自动展开，避免卡住收不回 */
+    .nav-item:hover > .mega-menu {
+        display: none !important;
+    }
+
+    .nav-item.mega-open:hover > .mega-menu {
+        display: block !important;
+    }
+
+    /* 防止内部元素撑出屏幕导致显示不全 */
+    .mega-menu * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* “了解我们”里的横向布局在手机端改竖排 */
+    .mega-menu > div[style*="display: flex"] {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .container {
+        padding: 0 20px;
     }
 }
