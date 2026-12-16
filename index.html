@@ -1,49 +1,351 @@
-// ==========================================
-// load-nav.js - 动态加载导航与页脚
-// ==========================================
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+		<title>鑫形象广告设计 | 展台设计搭建一站式服务</title>
 
-// 立即加载导航，不等 DOMContentLoaded
-(function loadNavImmediately() {
-    const navEl = document.getElementById('navbar-placeholder');
-    if (!navEl) return;
+		<!-- 尽早预加载导航片段 -->
+		<link rel="preload" as="fetch" href="nav.html" crossorigin>
 
-    fetch('nav.html')
-        .then(res => {
-            if (!res.ok) throw new Error('导航加载失败');
-            return res.text();
-        })
-        .then(html => {
-            navEl.innerHTML = html;
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+			rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+		<link rel="stylesheet" href="common.css">
+		<style>
+			/* 轮播图 */
+			.swiper {
+				width: 100%;
+				height: 500px;
+			}
 
-            // 如果使用了固定导航，动态撑开占位高度，防止遮挡
-            const navbar = navEl.querySelector('.main-navbar');
-            if (navbar) {
-                navEl.style.height = navbar.offsetHeight + 'px';
-            }
+			.swiper-slide {
+				background-size: cover;
+				background-position: center;
+				position: relative;
+			}
 
-            // 初始化交互和高亮
-            if (typeof window.initNavInteractions === 'function') {
-                window.initNavInteractions();
-            }
-            if (typeof window.setActiveNav === 'function') {
-                window.setActiveNav();
-            }
-        })
-        .catch(err => console.error('导航栏加载失败:', err));
-})();
+			.slide-caption {
+				position: absolute;
+				bottom: 30%;
+				left: 8%;
+				color: white;
+				z-index: 2;
+				max-width: 550px;
+			}
 
-// 页脚可以等 DOM 加载完再异步加载，不影响首屏
-document.addEventListener('DOMContentLoaded', function () {
-    fetch('footer.html')
-        .then(res => {
-            if (!res.ok) throw new Error('页脚加载失败');
-            return res.text();
-        })
-        .then(html => {
-            const footerEl = document.getElementById('footer-placeholder');
-            if (footerEl) {
-                footerEl.innerHTML = html;
-            }
-        })
-        .catch(err => console.error('页脚加载失败:', err));
-});
+			.slide-caption h2 {
+				font-size: 2.5rem;
+				font-weight: 800;
+				margin-bottom: 16px;
+			}
+
+			/* 通用标题 */
+			.section-title {
+				text-align: center;
+				margin: 64px 0 40px;
+			}
+
+			.section-title h3 {
+				font-size: 2rem;
+				font-weight: 700;
+			}
+
+			.section-title small {
+				color: #6c86a3;
+				margin-top: 8px;
+				display: block;
+			}
+
+			/* 卡片网格 */
+			.case-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+				gap: 32px;
+				margin: 40px 0;
+			}
+
+			.case-card {
+				background: white;
+				border-radius: 24px;
+				overflow: hidden;
+				box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+				transition: 0.3s;
+				cursor: pointer;
+				border: 1px solid #eef2f8;
+			}
+
+			.case-card:hover {
+				transform: translateY(-6px);
+				box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+			}
+
+			.case-img {
+				height: 220px;
+				background-size: cover;
+				background-position: center;
+				background-color: #f0f4f9; /* 未加载出来前的底色 */
+			}
+
+			.case-info {
+				padding: 20px;
+			}
+
+			.case-info h4 {
+				font-size: 1.1rem;
+				margin-bottom: 6px;
+			}
+
+			.case-info p {
+				color: #5a6e85;
+				font-size: 0.8rem;
+			}
+
+			/* 选择我们的理由 */
+			.feature-section {
+				background: #f9fbfe;
+				padding: 60px 0;
+				margin: 40px 0;
+			}
+
+			.features-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 40px;
+				text-align: center;
+			}
+
+			.feature-icon {
+				width: 80px;
+				height: 80px;
+				background: #fff0ed;
+				border-radius: 60px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0 auto 20px;
+				font-size: 2rem;
+				color: #c73b2b;
+			}
+
+			@media (max-width: 900px) {
+				.container {
+					padding: 0 20px;
+				}
+				.swiper {
+					height: 350px;
+				}
+			}
+
+			.mySwiper .swiper-button-next,
+			.mySwiper .swiper-button-prev {
+				color: #DDD16E;
+			}
+
+			.mySwiper .swiper-pagination-bullet {
+				background: #ffffff;
+				opacity: 0.5;
+			}
+
+			.mySwiper .swiper-pagination-bullet-active {
+				background: #DDD16E;
+				opacity: 1;
+			}
+
+			button,
+			.case-card,
+			.mega-link-item {
+				cursor: pointer;
+			}
+
+			.btn-primary {
+				background: #c73b2b;
+				color: white;
+				padding: 12px 28px;
+				border-radius: 40px;
+				font-weight: 600;
+				display: inline-block;
+				margin-top: 20px;
+				border: none;
+				font-family: inherit;
+				cursor: pointer;
+				text-decoration: none;
+			}
+
+			.more-btn {
+				display: inline-block;
+				margin-top: 20px;
+				color: #c73b2b;
+				font-weight: 600;
+				text-decoration: none;
+				cursor: pointer;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="navbar-placeholder" style="min-height: 82px; background: #ffffff;"></div>
+
+		<!-- 轮播图 -->
+		<div class="swiper mySwiper">
+			<div class="swiper-wrapper">
+				<div class="swiper-slide" style="background-image: url('images/lbt1.jpg');">
+					<div class="slide-caption">
+						<h2 style="color: #DDD16E;">专业展台设计搭建</h2>
+						<p style="color: #DDD16E;">从创意到落地，一站式服务</p><button class="btn-primary"
+							onclick="location.href='contact.html'">联系我们</button>
+					</div>
+				</div>
+				<div class="swiper-slide" style="background-image: url('images/lbt2.jpg');">
+					<div class="slide-caption">
+						<h2 style="color: #DDD16E;">服务全国各大展会</h2>
+						<p style="color: #DDD16E;">全国范围，快速响应，品质保障</p><button class="btn-primary"
+							onclick="location.href='case.html'">查看案例</button>
+					</div>
+				</div>
+			</div>
+			<div class="swiper-pagination"></div>
+			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"></div>
+		</div>
+
+		<!-- 案例展示区域 -->
+		<div class="container" id="caseShow">
+			<div class="section-title">
+				<h3>设计案例</h3><small>不同行业 / 不同规模展台精选</small>
+			</div>
+			<div class="case-grid" id="caseGrid"></div>
+		</div>
+
+		<!-- 选择我们的理由 -->
+		<div class="feature-section">
+			<div class="container">
+				<div class="section-title">
+					<h3>选择我们的理由</h3><small>专业团队 · 匠心品质 · 全程服务</small>
+				</div>
+				<div class="features-grid">
+					<div>
+						<div class="feature-icon"><i class="fas fa-certificate"></i></div>
+						<h5>设有制作搭建工厂</h5>
+						<p>官方认可搭建资质</p>
+					</div>
+					<div>
+						<div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+						<h5>10万+㎡搭建经验</h5>
+						<p>服务全国多家企业</p>
+					</div>
+					<div>
+						<div class="feature-icon"><i class="fas fa-palette"></i></div>
+						<h5>10+专业设计师</h5>
+						<p>创意驱动展台效果</p>
+					</div>
+					<div>
+						<div class="feature-icon"><i class="fas fa-headset"></i></div>
+						<h5>一站式服务</h5>
+						<p>设计/搭建/物流/售后</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 页脚 -->
+		<div id="footer-placeholder"></div>
+
+		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+		<script>
+			// 案例数据
+			const cases = [{
+					id: 1,
+					img: "images/case/case1-1.jpg",
+					title: "福建农林大学 · 厦门文博会",
+					desc: "红色铸魂，学府育人，红色文化与校园形象共生"
+				},
+				{
+					id: 2,
+					img: "images/case/case2-1.jpg",
+					title: "酉园 · 厦门佛具展",
+					desc: "双开口转角位，木格栅背透光，白墙留白，一道圆门引视线入内"
+				},
+				{
+					id: 3,
+					img: "images/case/case3-1.jpg",
+					title: "罗兰多水晶制品 · 茶博会",
+					desc: "以黑白为基底，鎏金标识点睛，演绎雅致的轻奢格调。",
+				},
+				{
+					id: 4,
+					img: "images/case/case4-1.jpg",
+					title: "金山石材 · 厦门石材展",
+					desc: "石材工具行业展位，利用红黑白斜切块面出工业感，硬朗直接。"
+				}
+			];
+
+			// 渲染案例，背景图用 data-bg 懒加载
+			function renderCases() {
+				const grid = document.getElementById("caseGrid");
+				if (!grid) return;
+
+				grid.innerHTML = cases.map(c => `
+					<div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
+						<div class="case-img watermark" data-bg="${c.img}"></div>
+						<div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
+					</div>
+				`).join('');
+
+				lazyLoadBackgroundImages('#caseGrid .case-img');
+			}
+
+			// 背景图懒加载
+			function lazyLoadBackgroundImages(selector) {
+				const images = document.querySelectorAll(selector);
+				if (!images.length) return;
+
+				if ('IntersectionObserver' in window) {
+					const observer = new IntersectionObserver((entries) => {
+						entries.forEach(entry => {
+							if (entry.isIntersecting) {
+								const img = entry.target;
+								const src = img.getAttribute('data-bg');
+								if (src) {
+									img.style.backgroundImage = `url('${src}')`;
+									img.removeAttribute('data-bg');
+									observer.unobserve(img);
+								}
+							}
+						});
+					}, {
+						rootMargin: '200px'
+					});
+
+					images.forEach(img => observer.observe(img));
+				} else {
+					images.forEach(img => {
+						const src = img.getAttribute('data-bg');
+						if (src) img.style.backgroundImage = `url('${src}')`;
+					});
+				}
+			}
+
+			// 轮播图初始化
+			new Swiper('.mySwiper', {
+				loop: true,
+				autoplay: {
+					delay: 4000
+				},
+				pagination: {
+					el: '.swiper-pagination'
+				},
+				navigation: {
+					nextEl: '.swiper-button-next',
+					prevEl: '.swiper-button-prev'
+				}
+			});
+
+			renderCases();
+		</script>
+		<script src="common.js"></script>
+		<script src="load-nav.js"></script>
+	</body>
+</html>
