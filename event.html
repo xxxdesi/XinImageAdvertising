@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>活动布置 - 鑫形象设计</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* 活动布置页面专属样式 */
+        .ad-section {
+            margin: 80px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .ad-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .ad-header h2 {
+            font-size: 2rem;
+            color: #1e4a6e;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .ad-header p {
+            color: #6c86a3;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* 轮播图容器 */
+        .ad-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 主图展示区 */
+        .ad-main-image-wrapper {
+            width: 100%;
+            min-height: 300px;
+            background-color: #f8f9fa;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f8;
+            padding: 10px;
+            cursor: zoom-in;
+        }
+
+        .ad-main-image {
+            max-width: 100%;
+            max-height: 600px;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 底部缩略图列表 */
+        .ad-thumbnails {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ad-thumb {
+            width: 100px;
+            height: 70px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            background-color: #f8f9fa;
+            opacity: 0.6;
+        }
+
+        .ad-thumb:hover {
+            opacity: 1;
+        }
+
+        .ad-thumb.active {
+            border-color: #42A3B6;
+            opacity: 1;
+        }
+
+        .ad-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ---------- 灯箱样式 ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 100001;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            z-index: 100001;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        @media (max-width: 768px) {
+            .ad-main-image-wrapper { min-height: 200px; }
+            .ad-main-image { max-height: 400px; }
+            .ad-thumb { width: 80px; height: 55px; }
+            .lightbox-prev, .lightbox-next { width: 40px; height: 40px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container">
+        <!-- 模块一：活动场地布置 -->
+        <div class="ad-section" id="venue">
+            <div class="ad-header">
+                <h2>活动场地布置</h2>
+                <p>开业、奠基、周年庆典策划；年会、发布会、论坛会场布置</p>
+            </div>
+            <div class="ad-carousel" id="hdbzCarousel">
+                <div class="ad-main-image-wrapper" onclick="openLightbox('hdbz')">
+                    <img src="images/event/hdbz1.jpg" alt="活动场地布置" class="ad-main-image" id="hdbzMainImg"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+                </div>
+                <div class="ad-thumbnails" id="hdbzThumbnails">
+                    <div class="ad-thumb active" onclick="changeImage('hdbz', 1)"><img src="images/event/hdbz1.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                    <div class="ad-thumb" onclick="changeImage('hdbz', 2)"><img src="images/event/hdbz2.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                    <div class="ad-thumb" onclick="changeImage('hdbz', 3)"><img src="images/event/hdbz3.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块二：美陈装置搭建 -->
+        <div class="ad-section" id="display">
+            <div class="ad-header">
+                <h2>美陈装置搭建</h2>
+                <p>主题美陈、打卡装置、舞台、签到背景、配套物料</p>
+            </div>
+            <div class="ad-carousel" id="mczzCarousel">
+                <div class="ad-main-image-wrapper" onclick="openLightbox('mczz')">
+                    <img src="images/event/mczz1.jpg" alt="美陈装置搭建" class="ad-main-image" id="mczzMainImg"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+                </div>
+                <div class="ad-thumbnails" id="mczzThumbnails">
+                    <div class="ad-thumb active" onclick="changeImage('mczz', 1)"><img src="images/event/mczz1.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                    <div class="ad-thumb" onclick="changeImage('mczz', 2)"><img src="images/event/mczz2.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                    <div class="ad-thumb" onclick="changeImage('mczz', 3)"><img src="images/event/mczz3.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- 灯箱 -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <button class="lightbox-prev" onclick="prevImage()"><i class="fas fa-chevron-left"></i></button>
+        <img class="lightbox-img" id="lightboxImg" alt="放大图片">
+        <button class="lightbox-next" onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="load-nav.js"></script>
+
+    <script>
+        let currentType = 'hdbz';
+        let currentIndex = 0;
+
+        // 切换图片逻辑（支持 hdbz, mczz 两种类型）
+        function changeImage(type, index) {
+            const mainImg = document.getElementById(type + 'MainImg');
+            if (mainImg) {
+                mainImg.src = `images/event/${type}${index}.jpg`;
+            }
+
+            const thumbnails = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`);
+            thumbnails.forEach((thumb, i) => {
+                if (i === index - 1) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+
+            if (type === currentType) {
+                currentIndex = index - 1;
+            }
+        }
+
+        // 获取指定模块的所有图片路径
+        function getImageList(type) {
+            const count = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`).length;
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                list.push(`images/event/${type}${i}.jpg`);
+            }
+            return list;
+        }
+
+        function openLightbox(type) {
+            currentType = type;
+            const activeThumb = document.querySelector(`#${type}Thumbnails .ad-thumb.active`);
+            const thumbs = Array.from(document.querySelectorAll(`#${type}Thumbnails .ad-thumb`));
+            currentIndex = activeThumb ? thumbs.indexOf(activeThumb) : 0;
+            if (currentIndex < 0) currentIndex = 0;
+
+            updateLightboxImage();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxImage() {
+            const list = getImageList(currentType);
+            const imgEl = document.getElementById('lightboxImg');
+            imgEl.src = list[currentIndex];
+
+            const prevBtn = document.querySelector('.lightbox-prev');
+            const nextBtn = document.querySelector('.lightbox-next');
+
+            if (list.length <= 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+            }
+        }
+
+        function prevImage() {
+            const list = getImageList(currentType);
+            currentIndex = (currentIndex - 1 + list.length) % list.length;
+            updateLightboxImage();
+        }
+
+        function nextImage() {
+            const list = getImageList(currentType);
+            currentIndex = (currentIndex + 1) % list.length;
+            updateLightboxImage();
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+    </script>
+</body>
+</html>

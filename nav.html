@@ -1,0 +1,280 @@
+<!-- 主导航栏 (单层 + 巨型下拉) -->
+<header class="main-navbar"
+	style="position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; z-index: 9999 !important; background-color: #ffffff !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;">
+	<div class="container nav-container">
+		<div class="logo-area"
+			style="display: flex !important; flex-direction: row !important; align-items: center; gap: 12px; flex-wrap: nowrap;">
+			<img src="images/logo.jpg" alt="鑫形象设计" style="height: 57px; width: auto; flex-shrink: 0;">
+			<div>
+				<div class="logo-text"
+					style="background: linear-gradient(135deg, #42A3B6, #1D7EAB); background-clip: text; -webkit-background-clip: text; color: transparent;"
+					onclick="location.href='index.html'">鑫形象广告设计</div>
+				<div class="logo-sub">Xin Image Design · 展台展厅设计搭建</div>
+			</div>
+		</div>
+		<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+		<ul class="nav-menu" id="navMenu">
+			<!-- 首页菜单添加 active 类实现高亮 -->
+			<li class="nav-item"><a href="index.html">首页</a></li>
+
+			<!-- 关于我们 (公司介绍+图片) -->
+			<li class="nav-item has-mega">
+				<a href="about.html">了解我们</a>
+				<div class="mega-menu">
+					<div style="display: flex; gap: 24px;">
+						<!-- <img loading="lazy" src="images/logo.jpg"
+									style="border-radius: 16px; width: 100px; height: 100px; object-fit: cover;"> -->
+						<div>
+							<h4 style="color:#1e4a6e;">厦门鑫形象设计</h4>
+							<p style="font-size: 0.8rem; margin: 8px 0;">
+								鑫形象广告是公司倾力打造的高端广告设计独立事业部，立足厦门，面向全国开展业务。如今，公司已形成集广告设计制作安装、展览展厅搭建、商业空间装修、全品类活动策划落地于一体的综合服务能力，提供设计、生产搭建一站式落地服务。
+							</p>
+							<div class="mega-link-item" onclick="location.href='about.html'" style="padding-left:0;">
+								<span>公司简介 →</span>
+							</div>
+							<div class="mega-link-item" onclick="location.href='about.html'" style="padding-left:0;">
+								<span>资质荣誉 →</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- 展台设计案例 (巨型下拉 - 纵向布局) -->
+			<li class="nav-item has-mega">
+				<a href="case.html">展台设计</a>
+				<div class="mega-menu">
+					<div class="mega-section">
+						<h4>行业案例</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='case.html?category=foju'">
+								<div class="info">
+									<h5>佛具展</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?category=shicai'">
+								<div class="info">
+									<h5>石材展</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?category=gongBoHui'">
+								<div class="info">
+									<h5>工博会</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?category=yuBoHui'">
+								<div class="info">
+									<h5>渔博会</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?category=wenBoHui'">
+								<div class="info">
+									<h5>文博会</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?category=chaBoHui'">
+								<div class="info">
+									<h5>茶博会</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-section">
+						<h4>按展台规模</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='case.html?size=small'">
+								<div class="info">
+									<h5>9㎡-36㎡小展台</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?size=medium'">
+								<div class="info">
+									<h5>36㎡-72㎡特装展台</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='case.html?size=large'">
+								<div class="info">
+									<h5>80㎡+ 大型展位</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-company">
+						<!-- <div class="mega-link-item" onclick="location.href='case.html?built=true'"><i class="fas fa-star"
+                                style="font-size:1.5rem; color:#c73b2b;"></i>
+                            <div class="info">
+                                <h5>落地案例精选</h5>
+                                <p>成功搭建展台合集 →</p>
+                            </div>
+                        </div> -->
+						<div class="mega-link-item" onclick="location.href='case.html'"><i class="fas fa-th-large"
+								style="font-size:1.5rem; color:#1e4a6e;"></i>
+							<div class="info">
+								<h5>全部案例</h5>
+								<p>查看所有设计作品 →</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- 广告设计 -->
+			<li class="nav-item has-mega">
+				<a href="ad.html">广告设计</a>
+				<div class="mega-menu">
+					<div class="mega-section">
+						<h4>广告物料制作</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='ad.html#admaterial'">
+								<div class="info">
+									<h5>灯布、灯箱、易拉宝、KT板、pvc展板等</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-section">
+						<h4>平面印刷</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='ad.html#brochure'">
+								<div class="info">
+									<h5>宣传画册</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='ad.html#event'">
+								<div class="info">
+									<h5>活动物料</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-section">
+						<h4>空间广告</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='ad.html#signage'">
+								<div class="info">
+									<h5>门头招牌</h5>
+								</div>
+							</div>
+							<!-- <div class="mega-link-item" onclick="location.href='ad.html?size=medium'">
+								<div class="info">
+									<h5>软膜灯箱</h5>
+								</div>
+							</div> -->
+							<div class="mega-link-item" onclick="location.href='ad.html#uv'">
+								<div class="info">
+									<h5>uv玻璃贴膜</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-company">
+						<div class="mega-link-item" onclick="location.href='ad.html'"><i class="fas fa-th-large"
+								style="font-size:1.5rem; color:#1e4a6e;"></i>
+							<div class="info">
+								<h5>全部案例</h5>
+								<p>查看所有设计作品 →</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+
+
+			<li class="nav-item has-mega">
+				<a href="commercial.html">商业空间</a>
+				<div class="mega-menu">
+					<div class="mega-section">
+						<h4>店面设计</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='commercial.html#store'">
+								<div class="info">
+									<h5>品牌门店</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='commercial.html#store'">
+								<div class="info">
+									<h5>商铺空间</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-section">
+						<h4>办公室空间</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='commercial.html#office'">
+								<div class="info">
+									<h5>办公室设计装修</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='commercial.html#office'">
+								<div class="info">
+									<h5>空间形象墙</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='commercial.html#office'">
+								<div class="info">
+									<h5>导视与软装配套</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-company">
+						<div class="mega-link-item" onclick="location.href='commercial.html'"><i class="fas fa-th-large"
+								style="font-size:1.5rem; color:#1e4a6e;"></i>
+							<div class="info">
+								<h5>全部案例</h5>
+								<p>查看所有设计作品 →</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+
+			<li class="nav-item has-mega">
+				<a href="event.html">活动布置</a>
+				<div class="mega-menu">
+					<div class="mega-section">
+						<h4>活动场地策划布置</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='event.html#venue'">
+								<div class="info">
+									<h5>开业、奠基、周年庆典策划</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='event.html#venue'">
+								<div class="info">
+									<h5>年会、发布会、论坛会场布置</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-section">
+						<h4>美陈装置搭建</h4>
+						<div class="mega-links">
+							<div class="mega-link-item" onclick="location.href='event.html#display'">
+								<div class="info">
+									<h5>主题美陈、打卡装置</h5>
+								</div>
+							</div>
+							<div class="mega-link-item" onclick="location.href='event.html#display'">
+								<div class="info">
+									<h5>舞台、签到背景、配套物料</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mega-company">
+						<div class="mega-link-item" onclick="location.href='event.html'"><i class="fas fa-th-large"
+								style="font-size:1.5rem; color:#1e4a6e;"></i>
+							<div class="info">
+								<h5>全部案例</h5>
+								<p>查看所有设计作品 →</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+
+			<li class="nav-item"><a href="contact.html">联系我们</a></li>
+
+		</ul>
+	</div>
+</header>

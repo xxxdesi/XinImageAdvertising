@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+		<title>广告设计 - 鑫形象设计</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+		<link rel="stylesheet" href="common.css">
+		<style>
+			/* 广告设计页面专属样式 */
+			.ad-section {
+				margin: 80px 0;
+				scroll-margin-top: 100px;
+				/* 避免跳转后被顶部导航栏遮挡 */
+			}
+
+			.ad-header {
+				margin-bottom: 30px;
+				text-align: center;
+			}
+
+			.ad-header h2 {
+				font-size: 2rem;
+				color: #1e4a6e;
+				font-weight: 700;
+				margin-bottom: 12px;
+			}
+
+			.ad-header p {
+				color: #6c86a3;
+				font-size: 0.95rem;
+				letter-spacing: 1px;
+			}
+
+			/* 轮播图容器 */
+			.ad-carousel {
+				position: relative;
+				width: 100%;
+				max-width: 900px;
+				margin: 0 auto;
+			}
+
+			/* 主图展示区 */
+			.ad-main-image-wrapper {
+				width: 100%;
+				min-height: 300px;
+				background-color: #f8f9fa;
+				border-radius: 16px;
+				overflow: hidden;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+				border: 1px solid #eef2f8;
+				padding: 10px;
+				cursor: zoom-in;
+			}
+
+			.ad-main-image {
+				max-width: 100%;
+				max-height: 600px;
+				object-fit: contain;
+				transition: opacity 0.3s ease;
+			}
+
+			/* 底部缩略图列表 */
+			.ad-thumbnails {
+				display: flex;
+				gap: 12px;
+				margin-top: 20px;
+				overflow-x: auto;
+				padding-bottom: 10px;
+				justify-content: center;
+				flex-wrap: wrap;
+			}
+
+			.ad-thumb {
+				width: 100px;
+				height: 70px;
+				border-radius: 8px;
+				overflow: hidden;
+				cursor: pointer;
+				border: 2px solid transparent;
+				transition: 0.2s;
+				background-color: #f8f9fa;
+				opacity: 0.6;
+			}
+
+			.ad-thumb:hover {
+				opacity: 1;
+			}
+
+			.ad-thumb.active {
+				border-color: #42A3B6;
+				opacity: 1;
+			}
+
+			.ad-thumb img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			/* ---------- 灯箱样式 ---------- */
+			.lightbox {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.9);
+				z-index: 100000;
+				justify-content: center;
+				align-items: center;
+				flex-direction: column;
+			}
+
+			.lightbox.active {
+				display: flex;
+			}
+
+			.lightbox-img {
+				max-width: 90%;
+				max-height: 85%;
+				object-fit: contain;
+				border-radius: 8px;
+				box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+			}
+
+			.lightbox-close {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				font-size: 2rem;
+				color: white;
+				cursor: pointer;
+				background: none;
+				border: none;
+				z-index: 100001;
+			}
+
+			.lightbox-prev,
+			.lightbox-next {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				font-size: 2rem;
+				color: white;
+				background: rgba(0, 0, 0, 0.5);
+				width: 50px;
+				height: 50px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transition: 0.2s;
+				border: none;
+				z-index: 100001;
+			}
+
+			.lightbox-prev:hover,
+			.lightbox-next:hover {
+				background: rgba(0, 0, 0, 0.8);
+			}
+
+			.lightbox-prev {
+				left: 20px;
+			}
+
+			.lightbox-next {
+				right: 20px;
+			}
+
+			@media (max-width: 768px) {
+				.ad-main-image-wrapper {
+					min-height: 200px;
+				}
+
+				.ad-main-image {
+					max-height: 400px;
+				}
+
+				.ad-thumb {
+					width: 80px;
+					height: 55px;
+				}
+
+				.lightbox-prev,
+				.lightbox-next {
+					width: 40px;
+					height: 40px;
+					font-size: 1.5rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="navbar-placeholder"></div>
+
+		<div class="container">
+			<div class="ad-section" id="admaterial">
+				<div class="ad-header">
+					<h2>广告物料制作</h2>
+					<p>全品类广告物料设计生产制作落地，满足门店、展会、活动的日常宣传与展示需求</p>
+				</div>
+				<div class="ad-carousel" id="adCarousel">
+					<div class="ad-main-image-wrapper" onclick="openLightbox('ad')">
+						<img src="images/ad/ad1.jpg" alt="广告物料制作" class="ad-main-image" id="adMainImg"
+							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+					</div>
+					<div class="ad-thumbnails" id="adThumbnails">
+						<div class="ad-thumb active" onclick="changeImage('ad', 1)"><img src="images/ad/ad1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('ad', 2)"><img src="images/ad/ad2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 模块一：品牌宣传册设计 -->
+			<div class="ad-section" id="brochure">
+				<div class="ad-header">
+					<h2>品牌宣传册设计</h2>
+					<p>商务印刷、不干胶印刷、数码印刷</p>
+				</div>
+				<div class="ad-carousel" id="xcCarousel">
+					<div class="ad-main-image-wrapper" onclick="openLightbox('xc')">
+						<img src="images/ad/xcc1.jpg" alt="品牌宣传册设计" class="ad-main-image" id="xcMainImg"
+							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+					</div>
+					<div class="ad-thumbnails" id="xcThumbnails">
+						<div class="ad-thumb active" onclick="changeImage('xc', 1)"><img src="images/ad/xcc1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('xc', 2)"><img src="images/ad/xcc2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('xc', 3)"><img src="images/ad/xcc3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 模块二：活动物料设计 -->
+			<div class="ad-section" id="event">
+				<div class="ad-header">
+					<h2>活动物料设计</h2>
+					<p>包装印刷、手提袋、节日定制</p>
+				</div>
+				<div class="ad-carousel" id="hdCarousel">
+					<div class="ad-main-image-wrapper" onclick="openLightbox('hd')">
+						<img src="images/ad/hdwl1.jpg" alt="活动物料设计" class="ad-main-image" id="hdMainImg"
+							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+					</div>
+					<div class="ad-thumbnails" id="hdThumbnails">
+						<div class="ad-thumb active" onclick="changeImage('hd', 1)"><img src="images/ad/hdwl1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('hd', 2)"><img src="images/ad/hdwl2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('hd', 3)"><img src="images/ad/hdwl3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 模块三：门头招牌（新增） -->
+			<div class="ad-section" id="signage">
+				<div class="ad-header">
+					<h2>门头招牌</h2>
+					<p>发光字、软膜灯箱</p>
+				</div>
+				<div class="ad-carousel" id="mtzpCarousel">
+					<div class="ad-main-image-wrapper" onclick="openLightbox('mtzp')">
+						<img src="images/ad/mtzp1.jpg" alt="门头招牌" class="ad-main-image" id="mtzpMainImg"
+							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+					</div>
+					<div class="ad-thumbnails" id="mtzpThumbnails">
+						<div class="ad-thumb active" onclick="changeImage('mtzp', 1)"><img src="images/ad/mtzp1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 2)"><img src="images/ad/mtzp2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 3)"><img src="images/ad/mtzp3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 4)"><img src="images/ad/mtzp4.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 模块四：UV玻璃贴膜（新增） -->
+			<div class="ad-section" id="uv">
+				<div class="ad-header">
+					<h2>UV玻璃贴膜</h2>
+					<p>玻璃橱窗装饰 / 办公隔断贴膜</p>
+				</div>
+				<div class="ad-carousel" id="uvCarousel">
+					<div class="ad-main-image-wrapper" onclick="openLightbox('uv')">
+						<img src="images/ad/uv1.jpg" alt="UV玻璃贴膜" class="ad-main-image" id="uvMainImg"
+							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+					</div>
+					<div class="ad-thumbnails" id="uvThumbnails">
+						<div class="ad-thumb active" onclick="changeImage('uv', 1)"><img src="images/ad/uv1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<div class="ad-thumb" onclick="changeImage('uv', 2)"><img src="images/ad/uv2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+						</div>
+						<!-- <div class="ad-thumb" onclick="changeImage('uv', 3)"><img src="images/ad/uv3.jpg" onerror="this.src='https://picsum.photos/id/42/200/150'; this.onerror=null;"></div> -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="footer-placeholder"></div>
+
+		<!-- 灯箱 -->
+		<div id="lightbox" class="lightbox">
+			<button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+			<button class="lightbox-prev" onclick="prevImage()"><i class="fas fa-chevron-left"></i></button>
+			<img class="lightbox-img" id="lightboxImg" alt="放大图片">
+			<button class="lightbox-next" onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+		</div>
+
+		<script src="common.js"></script>
+		<script src="load-nav.js"></script>
+
+		<script>
+			let currentType = 'xc';
+			let currentIndex = 0;
+
+			// 切换图片逻辑（支持4种类型：xc, hd, mtzp, uv）
+			function changeImage(type, index) {
+				const mainImg = document.getElementById(type + 'MainImg');
+				if (mainImg) {
+					let prefix = type;
+					if (type === 'xc') prefix = 'xcc';
+					else if (type === 'hd') prefix = 'hdwl';
+					// mtzp 和 uv 的命名就是前缀本身
+
+					mainImg.src = `images/ad/${prefix}${index}.jpg`;
+				}
+
+				const thumbnails = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`);
+				thumbnails.forEach((thumb, i) => {
+					if (i === index - 1) {
+						thumb.classList.add('active');
+					} else {
+						thumb.classList.remove('active');
+					}
+				});
+
+				if (type === currentType) {
+					currentIndex = index - 1;
+				}
+			}
+
+			// 获取指定模块的所有图片路径
+			function getImageList(type) {
+				let prefix = type;
+				if (type === 'xc') prefix = 'xcc';
+				else if (type === 'hd') prefix = 'hdwl';
+
+				const count = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`).length;
+				const list = [];
+				for (let i = 1; i <= count; i++) {
+					list.push(`images/ad/${prefix}${i}.jpg`);
+				}
+				return list;
+			}
+
+			function openLightbox(type) {
+				currentType = type;
+				const activeThumb = document.querySelector(`#${type}Thumbnails .ad-thumb.active`);
+				const thumbs = Array.from(document.querySelectorAll(`#${type}Thumbnails .ad-thumb`));
+				currentIndex = activeThumb ? thumbs.indexOf(activeThumb) : 0;
+				if (currentIndex < 0) currentIndex = 0;
+
+				updateLightboxImage();
+				document.getElementById('lightbox').classList.add('active');
+				document.body.style.overflow = 'hidden';
+			}
+
+			function closeLightbox() {
+				document.getElementById('lightbox').classList.remove('active');
+				document.body.style.overflow = '';
+			}
+
+			function updateLightboxImage() {
+				const list = getImageList(currentType);
+				const imgEl = document.getElementById('lightboxImg');
+				imgEl.src = list[currentIndex];
+
+				const prevBtn = document.querySelector('.lightbox-prev');
+				const nextBtn = document.querySelector('.lightbox-next');
+
+				if (list.length <= 1) {
+					prevBtn.style.display = 'none';
+					nextBtn.style.display = 'none';
+				} else {
+					prevBtn.style.display = 'flex';
+					nextBtn.style.display = 'flex';
+				}
+			}
+
+			function prevImage() {
+				const list = getImageList(currentType);
+				currentIndex = (currentIndex - 1 + list.length) % list.length;
+				updateLightboxImage();
+			}
+
+			function nextImage() {
+				const list = getImageList(currentType);
+				currentIndex = (currentIndex + 1) % list.length;
+				updateLightboxImage();
+			}
+
+			document.getElementById('lightbox').addEventListener('click', (e) => {
+				if (e.target === document.getElementById('lightbox')) closeLightbox();
+			});
+
+			document.addEventListener('keydown', (e) => {
+				const lightbox = document.getElementById('lightbox');
+				if (!lightbox.classList.contains('active')) return;
+				if (e.key === 'Escape') closeLightbox();
+				if (e.key === 'ArrowRight') nextImage();
+				if (e.key === 'ArrowLeft') prevImage();
+			});
+		</script>
+	</body>
+</html>

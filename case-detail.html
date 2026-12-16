@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+		<title>案例详情 - 厦门鑫形象</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+		<link rel="stylesheet" href="common.css">
+		<style>
+			.detail-container {
+				max-width: 1200px;
+				margin: 60px auto;
+				padding: 0 20px;
+			}
+
+			.detail-title {
+				font-size: 2rem;
+				font-weight: 700;
+				color: #1e4a6e;
+				margin-bottom: 20px;
+				text-align: center;
+			}
+
+			.detail-sub {
+				text-align: center;
+				color: #6c86a3;
+				margin-bottom: 30px;
+			}
+
+			.main-img {
+				width: 100%;
+				max-height: 500px;
+				object-fit: cover;
+				border-radius: 20px;
+				margin-bottom: 30px;
+				box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+				cursor: pointer;
+			}
+
+			.detail-desc {
+				font-size: 1rem;
+				line-height: 1.6;
+				color: #4a627a;
+				margin-bottom: 30px;
+			}
+
+			.detail-info {
+				background: #f8fafc;
+				padding: 20px;
+				border-radius: 16px;
+				margin-bottom: 30px;
+			}
+
+			.gallery {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+				gap: 20px;
+				margin: 30px 0;
+			}
+
+			.gallery img {
+				width: 100%;
+				height: 180px;
+				object-fit: cover;
+				border-radius: 12px;
+				cursor: pointer;
+				transition: 0.3s;
+				border: 1px solid #eef2f8;
+			}
+
+			.gallery img:hover {
+				transform: scale(1.02);
+				box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+			}
+
+			.back-link {
+				display: inline-block;
+				margin-top: 20px;
+				color: #c73b2b;
+				text-decoration: none;
+				font-weight: 500;
+			}
+
+			.back-link:hover {
+				text-decoration: underline;
+			}
+
+			.loading {
+				text-align: center;
+				padding: 50px;
+				font-size: 1.2rem;
+				color: #6c86a3;
+			}
+
+			.btn-primary {
+				background: #c73b2b;
+				color: white;
+				padding: 12px 28px;
+				border-radius: 40px;
+				font-weight: 600;
+				display: inline-block;
+				margin-top: 20px;
+				border: none;
+				cursor: pointer;
+				text-decoration: none;
+			}
+
+			/* ---------- 灯箱样式 ---------- */
+			.lightbox {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.9);
+				z-index: 1000;
+				justify-content: center;
+				align-items: center;
+				flex-direction: column;
+			}
+
+			.lightbox.active {
+				display: flex;
+			}
+
+			.lightbox-img {
+				max-width: 90%;
+				max-height: 80%;
+				object-fit: contain;
+				border-radius: 8px;
+				box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+			}
+
+			.lightbox-close {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				font-size: 2rem;
+				color: white;
+				cursor: pointer;
+				background: none;
+				border: none;
+				z-index: 1001;
+			}
+
+			.lightbox-prev,
+			.lightbox-next {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				font-size: 2rem;
+				color: white;
+				background: rgba(0, 0, 0, 0.5);
+				width: 50px;
+				height: 50px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transition: 0.2s;
+			}
+
+			.lightbox-prev:hover,
+			.lightbox-next:hover {
+				background: rgba(0, 0, 0, 0.8);
+			}
+
+			.lightbox-prev {
+				left: 20px;
+			}
+
+			.lightbox-next {
+				right: 20px;
+			}
+
+			@media (max-width: 768px) {
+
+				.lightbox-prev,
+				.lightbox-next {
+					width: 40px;
+					height: 40px;
+					font-size: 1.5rem;
+				}
+			}
+		</style>
+	</head>
+	<script src="load-nav.js"></script>
+	<body>
+		<div id="navbar-placeholder"></div>
+
+		<div class="container detail-container" id="detailContent">
+			<div class="loading">加载中...</div>
+		</div>
+
+		<!-- 灯箱结构 -->
+		<div id="lightbox" class="lightbox">
+			<button class="lightbox-close"><i class="fas fa-times"></i></button>
+			<button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+			<img class="lightbox-img" alt="放大图片">
+			<button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+		</div>
+
+		<div id="footer-placeholder"></div>
+
+		<script src="common.js"></script>
+		<script>
+			// 案例数据
+			const allCases = [{
+					id: 1,
+					category: "wenBoHui",
+					size: "large",
+					area: "--㎡",
+					built: false,
+					img: "images/case/case1-1.jpg",
+					title: "福建农林大学 · 文博会",
+					desc: "该展台融合长征红色元素与福建农林大学地标建筑元素，突破传统静态展板形式。馆中透过红色纱幔，可观校园标志性建筑，识学府风貌;借层叠山峦，感八闽红色山河底蕴。设计紧扣“红色铸魂，学府育人”，诠释学校扎根八闽红色沃土，赓续红色血脉、厚植农林育人使命，实现红色文化与校园形象共生。"
+				},
+				{
+					id: 2,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case2-1.jpg",
+					title: "酉园 · 厦门佛具展",
+					desc: "木格栅背透光配白墙留白，圆门引路，松石在前，一个安静的供奉之所。"
+				},
+				{
+					id: 3,
+					category: "chaBoHui",
+					size: "small",
+					built: true,
+					img: "images/case/case3-1.jpg",
+					title: "罗兰多水晶制品 · 茶博会",
+					desc: "茶具酒器美学展台，以黑白极简作为空间基底，运用鎏金品牌标识点睛，演绎克制雅致的轻奢格调。门头创新采用阻燃杜邦纸软膜前沿工艺，依托内透光光影系统塑造通透柔和的视觉层次，打破传统展台构造局限，融艺术质感与安全性能于一体，塑造极具记忆点的品牌展示界面。"
+				},
+				{
+					id: 4,
+					category: "shicai",
+					size: "small",
+					built: false,
+					img: "images/case/case4-1.jpg",
+					title: "金山石材 · 厦门石材展",
+					desc: "红黑白斜切块面出工业感，主墙挂样品、侧墙分五大品类。中部设洽谈桌椅，前后分设接待台与样品台，绿植软化硬色，轨道射灯突出展品。前展后洽，动线沿两侧展示墙铺开。"
+				},
+				{
+					id: 5,
+					category: "chaBoHui",
+					size: "small",
+					built: true,
+					img: "images/case/case5-1.jpg",
+					title: "渼天芳香医药科技 · 上海文博会",
+					desc: "香氛精油类展位，正面开口、背墙围合，整体用米白肌理墙配原木立柱，色调安静自然。门楣左落品牌名，右落书法体 “香不负人” 配两行小字，品牌主张先被看到。背墙正中嵌一只圆形木饰面，外圈暖光灯带，做成月亮窗的意象；两侧挂植物线描画轴，呼应原料来自草木。前方两组高低错落的展柜，中间留出步入通道。全台只取米白、原木、黑三色，不做多色装饰，把香氛产品的干净感做出来。"
+				},
+				{
+					id: 6,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case6-1.jpg",
+					title: "缘起沉香 · 厦门佛具展",
+					desc: "中式屋檐檐口定调东方气质，通长门楣落品牌名。背墙整排木色方格柜，暖光分区陈列手串、精油、香品与茶叶；中柱分左右，前方白色展台承接洽谈与样品。侧墙开拱门洞与圆窗。全台米白墙面、原木框架、暖黄柜灯，色调安静温润，贴合沉香品类。。"
+				},
+				{
+					id: 7,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case7-1.jpg",
+					title: "富貴香業 · 厦门佛具展",
+					desc: "制香品牌展位，整体走黑金中式路线。门头通长以黑底铺陈，中央金色书法大字落品牌名，四角压回纹角花，边框收束传统气度。全台黑、金、白三色，压重显高端，和沉香品类的沉稳气质对应。"
+					},
+				// {
+				// 	id: 8,
+				// 	category: "tech",
+				// 	size: "medium",
+				// 	built: false,
+				// 	img: "images/case/case8-1.jpg",
+				// 	title: "汇川技术 · 中国青岛国际工业自动化技术及装备展",
+				// 	desc: "双色搭配，合展设计，面积72㎡"
+				// },
+				// { id: 9, category: "tech", size: "small", built: true, title: "某科技公司 · 36㎡展台", desc: "小面积也能出彩，功能分区合理，面积36㎡" },
+				// { id: 10, category: "medical", size: "medium", built: false, title: "某医疗企业 · 150㎡展台", desc: "紧凑布局，展示空间最大化，面积150㎡" },
+				// { id: 11, category: "daily_goods", size: "large", built: true, title: "某汽车品牌 · 600㎡展台", desc: "双层结构，品牌形象突出，面积600㎡" },
+				// { id: 12, category: "tech", size: "large", built: true, title: "某科技巨头 · 800㎡展台", desc: "沉浸式体验，科技感十足，面积800㎡" }
+			];
+
+			const urlParams = new URLSearchParams(window.location.search);
+			const caseId = parseInt(urlParams.get('id'));
+			const caseData = allCases.find(c => c.id === caseId);
+
+			if (!caseData) {
+				document.getElementById('detailContent').innerHTML = '<div class="loading">案例不存在，请返回列表页。</div>';
+			} else {
+				const basePath = 'images/case/';
+				const mainImgPath = `${basePath}case${caseId}-1.jpg`;
+				const galleryImages = [];
+				for (let i = 2; i <= 8; i++) {
+					galleryImages.push(`${basePath}case${caseId}-${i}.jpg`);
+				}
+
+				const sizeText = caseData.size === 'small' ? '≤40㎡' : (caseData.size === 'medium' ? '40-60㎡' : '≥60㎡');
+				const builtBadge = caseData.built ?
+					'<span class="case-badge built-badge" style="color:white; margin-left:10px;">  </span>' : '';
+
+				let galleryHtml = '';
+				galleryImages.forEach((imgPath, idx) => {
+					const imageNumber = idx + 2;
+					galleryHtml += `
+                <div class="gallery-item" style="display: none;" data-src="${imgPath}">
+                    <img src="${imgPath}" alt="案例图片 ${imageNumber}" onerror="this.parentElement.style.display='none'" onload="this.parentElement.style.display='block'">
+                </div>
+            `;
+				});
+
+				const detailHtml = `
+            <div class="detail-title">${caseData.title}${builtBadge}</div>
+            <div class="detail-sub">${caseData.desc}</div>
+            <img class="main-img" src="${mainImgPath}" alt="${caseData.title}" onerror="this.src='https://picsum.photos/id/20/800/400'; this.onerror=null;">
+            <div class="detail-info">
+                <!-- <p><strong>展台面积：</strong>${sizeText}</p> -->
+				<p><strong>展台面积：</strong>${caseData.area || '--'}</p>
+                <p><strong>案例类型：</strong>${caseData.category === 'wenBoHui' ? '文博会' : 
+                    (caseData.category === 'foju' ? '佛具展' : 
+                    (caseData.category === 'shicai' ? '石材展' : 
+                    (caseData.category === 'gongBoHui' ? '工博会' : 
+                    (caseData.category === 'yuBoHui' ? '渔博会' : 
+                    (caseData.category === 'chaBoHui' ? '茶博会' : '其他展台')))))}</p>
+            </div>
+            <div class="detail-desc">
+                <strong>详细图片：</strong><br>
+                
+            </div>
+            <div class="gallery" id="galleryContainer">
+                ${galleryHtml}
+				如需了解更多，欢迎联系我们。
+            </div>
+            <button class="btn-primary" onclick="location.href='contact.html'">联系我们</button>
+            <div><a href="case.html" class="back-link">← 返回案例列表</a></div>
+        `;
+
+				document.getElementById('detailContent').innerHTML = detailHtml;
+
+				// 绑定灯箱功能
+				function initLightbox() {
+					const lightbox = document.getElementById('lightbox');
+					const lightboxImg = lightbox.querySelector('.lightbox-img');
+					const closeBtn = lightbox.querySelector('.lightbox-close');
+					const prevBtn = lightbox.querySelector('.lightbox-prev');
+					const nextBtn = lightbox.querySelector('.lightbox-next');
+
+					// 收集所有案例图片（主图 + gallery 中实际存在的图片）
+					function getAllImageUrls() {
+						const urls = [];
+						const main = document.querySelector('.main-img');
+						if (main && main.src && !main.src.includes('picsum.photos')) {
+							urls.push(main.src);
+						} else if (main && main.src) {
+							// 如果主图是 picsum 占位图，也可加入，但不强制
+							urls.push(main.src);
+						}
+						document.querySelectorAll('.gallery img').forEach(img => {
+							if (img.src && img.parentElement.style.display !== 'none') {
+								urls.push(img.src);
+							}
+						});
+						return urls;
+					}
+
+					let currentIndex = 0;
+					let imageList = [];
+
+					function openLightbox(index) {
+						imageList = getAllImageUrls();
+						if (imageList.length === 0) return;
+						currentIndex = Math.min(Math.max(index, 0), imageList.length - 1);
+						lightboxImg.src = imageList[currentIndex];
+						lightbox.classList.add('active');
+						document.body.style.overflow = 'hidden';
+					}
+
+					function closeLightbox() {
+						lightbox.classList.remove('active');
+						document.body.style.overflow = '';
+					}
+
+					function nextImage() {
+						if (imageList.length === 0) return;
+						currentIndex = (currentIndex + 1) % imageList.length;
+						lightboxImg.src = imageList[currentIndex];
+					}
+
+					function prevImage() {
+						if (imageList.length === 0) return;
+						currentIndex = (currentIndex - 1 + imageList.length) % imageList.length;
+						lightboxImg.src = imageList[currentIndex];
+					}
+
+					// 为图片添加点击事件（事件委托，因为图片可能动态加载）
+					document.getElementById('detailContent').addEventListener('click', (e) => {
+						let target = e.target;
+						if (target.tagName === 'IMG') {
+							// 确保点击的是主图或 gallery 中的图片
+							if (target.classList.contains('main-img') || target.closest('.gallery')) {
+								e.preventDefault();
+								// 找到当前图片在列表中的索引
+								const allImgs = Array.from(document.querySelectorAll('.main-img, .gallery img')).filter(
+									img => img.parentElement.style.display !== 'none');
+								const idx = allImgs.findIndex(img => img === target);
+								if (idx !== -1) {
+									openLightbox(idx);
+								}
+							}
+						}
+					});
+
+					closeBtn.addEventListener('click', closeLightbox);
+					nextBtn.addEventListener('click', nextImage);
+					prevBtn.addEventListener('click', prevImage);
+					lightbox.addEventListener('click', (e) => {
+						if (e.target === lightbox) closeLightbox();
+					});
+					document.addEventListener('keydown', (e) => {
+						if (!lightbox.classList.contains('active')) return;
+						if (e.key === 'Escape') closeLightbox();
+						if (e.key === 'ArrowRight') nextImage();
+						if (e.key === 'ArrowLeft') prevImage();
+					});
+				}
+
+				// 等待图片完全加载后初始化灯箱（避免 gallery 中 onload 异步影响）
+				setTimeout(initLightbox, 100);
+			}
+		</script>
+	</body>
+</html>

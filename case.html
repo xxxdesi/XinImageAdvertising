@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+		<title>展台案例</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+		<link rel="stylesheet" href="common.css">
+		<style>
+			/* 样式保持不变 */
+			.page-title {
+				text-align: center;
+				margin: 60px 0 40px;
+			}
+
+			.page-title h1 {
+				font-size: 2.5rem;
+				font-weight: 800;
+				color: #1e4a6e;
+			}
+
+			.page-title p {
+				color: #6c86a3;
+				margin-top: 12px;
+			}
+
+			.filter-group {
+				margin-bottom: 20px;
+				text-align: center;
+			}
+
+			.filter-tabs {
+				display: inline-flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 12px;
+			}
+
+			.filter-tab {
+				padding: 6px 20px;
+				background: white;
+				border-radius: 40px;
+				cursor: pointer;
+				font-weight: 500;
+				font-size: 0.85rem;
+				border: 1px solid #eef2f8;
+				transition: 0.2s;
+			}
+
+			.filter-tab.active {
+				background: #c73b2b;
+				color: white;
+				border-color: #c73b2b;
+			}
+
+			.filter-tab:hover {
+				background: #c73b2b;
+				color: white;
+			}
+
+			.case-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+				gap: 32px;
+				margin: 40px 0;
+			}
+
+			.case-card {
+				background: white;
+				border-radius: 24px;
+				overflow: hidden;
+				box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+				cursor: pointer;
+				border: 1px solid #eef2f8;
+				transition: 0.3s;
+			}
+
+			.case-card:hover {
+				transform: translateY(-6px);
+			}
+
+			.case-img {
+				height: 220px;
+				background-size: cover;
+				background-position: center;
+			}
+
+			.case-info {
+				padding: 20px;
+			}
+
+			.case-info h4 {
+				font-size: 1.1rem;
+				margin-bottom: 6px;
+			}
+
+			.case-info p {
+				color: #5a6e85;
+				font-size: 0.8rem;
+				margin-bottom: 8px;
+			}
+
+			.case-badge {
+				display: inline-block;
+				background: #f0f4f9;
+				padding: 4px 8px;
+				border-radius: 20px;
+				font-size: 0.7rem;
+				margin-right: 6px;
+			}
+
+			.built-badge {
+				background: #c73b2b;
+				color: white;
+			}
+
+			@media (max-width: 900px) {
+				.page-title h1 {
+					font-size: 1.8rem;
+				}
+			}
+		</style>
+	</head>
+	<script src="load-nav.js"></script>
+	<body>
+		<div id="navbar-placeholder"></div>
+
+		<div class="container">
+			<div class="page-title">
+				<h1>展台案例</h1>
+				<p></p>
+			</div>
+
+			<div class="filter-group">
+				<div class="filter-tabs" id="categoryTabs">
+					<div class="filter-tab" data-category="all">全部行业</div>
+					<div class="filter-tab" data-category="foju">佛具展</div>
+					<div class="filter-tab" data-category="shicai">石材展</div>
+					<div class="filter-tab" data-category="gongBoHui">工博会</div>
+					<div class="filter-tab" data-category="yuBoHui">渔博会</div>
+					<div class="filter-tab" data-category="wenBoHui">文博会</div>
+					<div class="filter-tab" data-category="chaBoHui">茶博会</div>
+					<!-- <div class="filter-tab" data-category="all">全部行业</div>
+            <div class="filter-tab" data-category="tech">科技电子/机械设备</div>
+            <div class="filter-tab" data-category="beauty">美容美妆</div>
+            <div class="filter-tab" data-category="daily_goods">日用礼品</div>
+            <div class="filter-tab" data-category="medical">医疗器械</div>
+			<div class="filter-tab" data-category="medical">医疗器械</div> -->
+				</div>
+			</div>
+
+			<div class="filter-group">
+				<div class="filter-tabs" id="sizeTabs">
+					<div class="filter-tab" data-size="all">全部规模</div>
+					<div class="filter-tab" data-size="small">小型 (≤40㎡)</div>
+					<div class="filter-tab" data-size="medium">中型 (40-60㎡)</div>
+					<div class="filter-tab" data-size="large">大型 (>60㎡)</div>
+				</div>
+			</div>
+
+			<!-- <div class="filter-group">
+        <div class="filter-tabs" id="builtTabs">
+            <div class="filter-tab" data-built="all">全部案例</div>
+            <div class="filter-tab" data-built="true">落地案例</div>
+        </div>
+    </div> -->
+
+			<div class="case-grid" id="caseGrid"></div>
+		</div>
+
+		<div id="footer-placeholder"></div>
+
+		<script src="common.js"></script>
+		<script>
+			// 案例数据：使用本地图片路径 images/case/case{id}-1.jpg
+			const allCases = [{
+					id: 1,
+					category: "wenBoHui",
+					size: "large",
+					built: false,
+					img: "images/case/case1-1.jpg",
+					title: "福建农林大学 · 厦门文博会",
+					desc: "红色铸魂，学府育人，红色文化与校园形象共生"
+				},
+				{
+					id: 2,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case2-1.jpg",
+					title: "酉园 · 厦门佛具展",
+					desc: "木格栅背透光，白墙留白，一道圆门引视线入内"
+				},
+				{
+					id: 3,
+					category: "chaBoHui",
+					size: "small",
+					built: false,
+					img: "images/case/case3-1.jpg",
+					title: "罗兰多水晶制品 · 茶博会",
+					desc: "以黑白为基底，鎏金标识点睛，演绎雅致的轻奢格调。"
+				},
+				{
+					id: 4,
+					category: "shicai",
+					size: "medium",
+					built: false,
+					img: "images/case/case4-1.jpg",
+					title: "金山石材 · 厦门石材展",
+					desc: "石材工具行业展位，利用红黑白斜切块面出工业感，硬朗直接。"
+				},
+				{
+					id: 5,
+					category: "wenBoHui",
+					size: "medium",
+					built: false,
+					img: "images/case/case5-1.jpg",
+					title: "渼天芳香医药科技 · 上海文博会",
+					desc: "米白肌理墙配原木立柱，全台克制留白，体现自然干净的调性。"
+				},
+				{
+					id: 6,
+					category: "foju",
+					size: "small",
+					built: false,
+					img: "images/case/case6-1.jpg",
+					title: "缘起沉香 · 厦门佛具展",
+					desc: "沉香全品类供应链展位，中式屋檐檐口定调东方气质。"
+				},
+				{
+					id: 7,
+					category: "foju",
+					size: "small",
+					built: false,
+					img: "images/case/case7-1.jpg",
+					title: "富貴香業 · 厦门佛具展",
+					desc: "黑底门头配鎏金书法品牌名，四角回纹框出中式边界。"
+				},
+				// {
+				// 	id: 8,
+				// 	category: "tech",
+				// 	size: "medium",
+				// 	built: false,
+				// 	img: "images/case/case8-1.jpg",
+				// 	title: "汇川技术 · 中国青岛国际工业自动化技术及装备展",
+				// 	desc: "双色搭配，合展设计，面积72㎡"
+				// },
+				// { id: 9, category: "tech", size: "small", built: true, img: "images/case/case9-1.jpg", title: "某科技公司 · 36㎡展台", desc: "小面积也能出彩，功能分区合理，面积36㎡" },
+				// { id: 10, category: "medical", size: "medium", built: false, img: "images/case/case10-1.jpg", title: "某医疗企业 · 150㎡展台", desc: "紧凑布局，展示空间最大化，面积150㎡" },
+				// { id: 11, category: "daily_goods", size: "large", built: true, img: "images/case/case11-1.jpg", title: "某汽车品牌 · 600㎡展台", desc: "双层结构，品牌形象突出，面积600㎡" },
+				// { id: 12, category: "tech", size: "large", built: true, img: "images/case/case12-1.jpg", title: "某科技巨头 · 800㎡展台", desc: "沉浸式体验，科技感十足，面积800㎡" }
+			];
+
+			let currentCategory = "all";
+			let currentSize = "all";
+			let currentbuilt = "all";
+
+			function renderCases() {
+				let filtered = allCases;
+				if (currentCategory !== "all") {
+					filtered = filtered.filter(c => c.category === currentCategory);
+				}
+				if (currentSize !== "all") {
+					filtered = filtered.filter(c => c.size === currentSize);
+				}
+				if (currentbuilt === "true") {
+					filtered = filtered.filter(c => c.built === true);
+				}
+
+				const grid = document.getElementById("caseGrid");
+				if (grid) {
+					grid.innerHTML = filtered.map(c => `
+                <div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
+                    <div class="case-img" style="background-image: url('${c.img}');"></div>
+                    <div class="case-info">
+                        <h4>${c.title}</h4>
+                        <p>${c.desc}</p>
+                        <span class="case-badge">面积：${c.size === "small" ? "≤40㎡" : (c.size === "medium" ? "40-60㎡" : ">60㎡")}</span>
+                        ${c.built ? '<span class="case-badge built-badge"></span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+				}
+			}
+
+			function setActiveCategory(category) {
+				currentCategory = category;
+				document.querySelectorAll('#categoryTabs .filter-tab').forEach(tab => {
+					if (tab.getAttribute('data-category') === category) tab.classList.add('active');
+					else tab.classList.remove('active');
+				});
+				renderCases();
+				updateURL();
+			}
+
+			function setActiveSize(size) {
+				currentSize = size;
+				document.querySelectorAll('#sizeTabs .filter-tab').forEach(tab => {
+					if (tab.getAttribute('data-size') === size) tab.classList.add('active');
+					else tab.classList.remove('active');
+				});
+				renderCases();
+				updateURL();
+			}
+
+			function setActivebuilt(built) {
+				currentbuilt = built;
+				document.querySelectorAll('#builtTabs .filter-tab').forEach(tab => {
+					if (tab.getAttribute('data-built') === built) tab.classList.add('active');
+					else tab.classList.remove('active');
+				});
+				renderCases();
+				updateURL();
+			}
+
+			function updateURL() {
+				const params = new URLSearchParams();
+				if (currentCategory !== 'all') params.set('category', currentCategory);
+				if (currentSize !== 'all') params.set('size', currentSize);
+				if (currentbuilt === 'true') params.set('built', 'true');
+				const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+				window.history.pushState({}, '', newUrl);
+			}
+
+			function initFromURL() {
+				const params = new URLSearchParams(window.location.search);
+				const categoryParam = params.get('category');
+				const sizeParam = params.get('size');
+				const builtParam = params.get('built');
+				if (categoryParam && ['foju', 'shicai', 'gongBoHui', 'yuBoHui', 'wenBoHui', 'chaBoHui'].includes(categoryParam)) {
+					setActiveCategory(categoryParam);
+				} else {
+					setActiveCategory('all');
+				}
+				if (sizeParam && ['small', 'medium', 'large'].includes(sizeParam)) {
+					setActiveSize(sizeParam);
+				} else {
+					setActiveSize('all');
+				}
+				if (builtParam === 'true') {
+					setActivebuilt('true');
+				} else {
+					setActivebuilt('all');
+				}
+			}
+
+			function bindEvents() {
+				document.querySelectorAll('#categoryTabs .filter-tab').forEach(tab => {
+					tab.addEventListener('click', () => setActiveCategory(tab.getAttribute('data-category')));
+				});
+				document.querySelectorAll('#sizeTabs .filter-tab').forEach(tab => {
+					tab.addEventListener('click', () => setActiveSize(tab.getAttribute('data-size')));
+				});
+				document.querySelectorAll('#builtTabs .filter-tab').forEach(tab => {
+					tab.addEventListener('click', () => setActivebuilt(tab.getAttribute('data-built')));
+				});
+			}
+
+			bindEvents();
+			initFromURL();
+		</script>
+	</body>
+</html>
