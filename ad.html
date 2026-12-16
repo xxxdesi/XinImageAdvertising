@@ -13,7 +13,6 @@
 			.ad-section {
 				margin: 80px 0;
 				scroll-margin-top: 100px;
-				/* 避免跳转后被顶部导航栏遮挡 */
 			}
 
 			.ad-header {
@@ -56,6 +55,7 @@
 				border: 1px solid #eef2f8;
 				padding: 10px;
 				cursor: zoom-in;
+				box-sizing: border-box;
 			}
 
 			.ad-main-image {
@@ -167,34 +167,14 @@
 				background: rgba(0, 0, 0, 0.8);
 			}
 
-			.lightbox-prev {
-				left: 20px;
-			}
-
-			.lightbox-next {
-				right: 20px;
-			}
+			.lightbox-prev { left: 20px; }
+			.lightbox-next { right: 20px; }
 
 			@media (max-width: 768px) {
-				.ad-main-image-wrapper {
-					min-height: 200px;
-				}
-
-				.ad-main-image {
-					max-height: 400px;
-				}
-
-				.ad-thumb {
-					width: 80px;
-					height: 55px;
-				}
-
-				.lightbox-prev,
-				.lightbox-next {
-					width: 40px;
-					height: 40px;
-					font-size: 1.5rem;
-				}
+				.ad-main-image-wrapper { min-height: 200px; }
+				.ad-main-image { max-height: 400px; }
+				.ad-thumb { width: 80px; height: 55px; }
+				.lightbox-prev, .lightbox-next { width: 40px; height: 40px; font-size: 1.5rem; }
 			}
 		</style>
 	</head>
@@ -202,6 +182,7 @@
 		<div id="navbar-placeholder"></div>
 
 		<div class="container">
+			<!-- 模块零：广告物料制作 -->
 			<div class="ad-section" id="admaterial">
 				<div class="ad-header">
 					<h2>广告物料制作</h2>
@@ -209,19 +190,18 @@
 				</div>
 				<div class="ad-carousel" id="adCarousel">
 					<div class="ad-main-image-wrapper" onclick="openLightbox('ad')">
-						<img data-src="images/ad/ad1.jpg" alt="广告物料制作" class="ad-main-image" id="adMainImg"
+						<img src="images/ad/ad1.jpg" alt="广告物料制作" class="ad-main-image" id="adMainImg"
 							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
 					</div>
 					<div class="ad-thumbnails" id="adThumbnails">
-						<div class="ad-thumb active" onclick="changeImage('ad', 1)"><img data-src="images/ad/ad1.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('ad', 2)"><img data-src="images/ad/ad2.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
+						<div class="ad-thumb active" onclick="changeImage('ad', 1)"><img data-src="images/ad/thumbs/ad1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('ad', 2)"><img data-src="images/ad/thumbs/ad2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
 					</div>
 				</div>
 			</div>
+
 			<!-- 模块一：品牌宣传册设计 -->
 			<div class="ad-section" id="brochure">
 				<div class="ad-header">
@@ -234,15 +214,12 @@
 							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
 					</div>
 					<div class="ad-thumbnails" id="xcThumbnails">
-						<div class="ad-thumb active" onclick="changeImage('xc', 1)"><img data-src="images/ad/xcc1.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('xc', 2)"><img data-src="images/ad/xcc2.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('xc', 3)"><img data-src="images/ad/xcc3.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
+						<div class="ad-thumb active" onclick="changeImage('xc', 1)"><img data-src="images/ad/thumbs/xcc1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('xc', 2)"><img data-src="images/ad/thumbs/xcc2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('xc', 3)"><img data-src="images/ad/thumbs/xcc3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
 					</div>
 				</div>
 			</div>
@@ -259,20 +236,17 @@
 							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
 					</div>
 					<div class="ad-thumbnails" id="hdThumbnails">
-						<div class="ad-thumb active" onclick="changeImage('hd', 1)"><img data-src="images/ad/hdwl1.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('hd', 2)"><img data-src="images/ad/hdwl2.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('hd', 3)"><img data-src="images/ad/hdwl3.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
+						<div class="ad-thumb active" onclick="changeImage('hd', 1)"><img data-src="images/ad/thumbs/hdwl1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('hd', 2)"><img data-src="images/ad/thumbs/hdwl2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('hd', 3)"><img data-src="images/ad/thumbs/hdwl3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
 					</div>
 				</div>
 			</div>
 
-			<!-- 模块三：门头招牌（新增） -->
+			<!-- 模块三：门头招牌 -->
 			<div class="ad-section" id="signage">
 				<div class="ad-header">
 					<h2>门头招牌</h2>
@@ -284,23 +258,19 @@
 							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
 					</div>
 					<div class="ad-thumbnails" id="mtzpThumbnails">
-						<div class="ad-thumb active" onclick="changeImage('mtzp', 1)"><img data-src="images/ad/mtzp1.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('mtzp', 2)"><img data-src="images/ad/mtzp2.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('mtzp', 3)"><img data-src="images/ad/mtzp3.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('mtzp', 4)"><img data-src="images/ad/mtzp4.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
+						<div class="ad-thumb active" onclick="changeImage('mtzp', 1)"><img data-src="images/ad/thumbs/mtzp1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 2)"><img data-src="images/ad/thumbs/mtzp2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 3)"><img data-src="images/ad/thumbs/mtzp3.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('mtzp', 4)"><img data-src="images/ad/thumbs/mtzp4.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
 					</div>
 				</div>
 			</div>
 
-			<!-- 模块四：UV玻璃贴膜（新增） -->
+			<!-- 模块四：UV玻璃贴膜 -->
 			<div class="ad-section" id="uv">
 				<div class="ad-header">
 					<h2>UV玻璃贴膜</h2>
@@ -312,13 +282,10 @@
 							onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
 					</div>
 					<div class="ad-thumbnails" id="uvThumbnails">
-						<div class="ad-thumb active" onclick="changeImage('uv', 1)"><img data-src="images/ad/uv1.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<div class="ad-thumb" onclick="changeImage('uv', 2)"><img data-src="images/ad/uv2.jpg"
-								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
-						</div>
-						<!-- <div class="ad-thumb" onclick="changeImage('uv', 3)"><img src="images/ad/uv3.jpg" onerror="this.src='https://picsum.photos/id/42/200/150'; this.onerror=null;"></div> -->
+						<div class="ad-thumb active" onclick="changeImage('uv', 1)"><img data-src="images/ad/thumbs/uv1.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
+						<div class="ad-thumb" onclick="changeImage('uv', 2)"><img data-src="images/ad/thumbs/uv2.jpg"
+								onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';"></div>
 					</div>
 				</div>
 			</div>
@@ -338,18 +305,20 @@
 		<script src="load-nav.js"></script>
 
 		<script>
-			let currentType = 'xc';
+			let currentType = 'ad';
 			let currentIndex = 0;
 
-			// 切换图片逻辑（支持4种类型：xc, hd, mtzp, uv）
+			// 切换图片逻辑（支持 ad, xc, hd, mtzp, uv）
 			function changeImage(type, index) {
 				const mainImg = document.getElementById(type + 'MainImg');
 				if (mainImg) {
 					let prefix = type;
 					if (type === 'xc') prefix = 'xcc';
 					else if (type === 'hd') prefix = 'hdwl';
-					// mtzp 和 uv 的命名就是前缀本身
+					// ad, mtzp, uv 前缀就是本身
 
+					// 移除 data-src，防止懒加载回调覆盖手动切换
+					mainImg.removeAttribute('data-src');
 					mainImg.src = `images/ad/${prefix}${index}.jpg`;
 				}
 
