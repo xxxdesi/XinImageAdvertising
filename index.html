@@ -4,15 +4,13 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
 		<title>鑫形象广告设计 | 展台设计搭建一站式服务</title>
-
-		<!-- 尽早预加载导航片段 -->
-		<link rel="preload" as="fetch" href="nav.html" crossorigin>
-
+		<!-- 引入 Google Fonts & Font Awesome & Swiper -->
 		<link
 			href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
 			rel="stylesheet">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+		<!-- 引入公共样式（包含导航栏、页脚等） -->
 		<link rel="stylesheet" href="common.css">
 		<style>
 			/* 轮播图 */
@@ -59,7 +57,7 @@
 				display: block;
 			}
 
-			/* 卡片网格 */
+			/* 卡片网格 (案例展示) */
 			.case-grid {
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -86,7 +84,6 @@
 				height: 220px;
 				background-size: cover;
 				background-position: center;
-				background-color: #f0f4f9; /* 未加载出来前的底色 */
 			}
 
 			.case-info {
@@ -103,7 +100,7 @@
 				font-size: 0.8rem;
 			}
 
-			/* 选择我们的理由 */
+			/* 选择我们的理由 (5个特色) */
 			.feature-section {
 				background: #f9fbfe;
 				padding: 60px 0;
@@ -130,27 +127,205 @@
 				color: #c73b2b;
 			}
 
+			/* 客户好评滚动（保持不变） */
+			.testimonial-slider {
+				background: #ffffff;
+				padding: 20px 0 60px;
+			}
+
+			.testimonial-card {
+				background: #f8fafc;
+				border-radius: 24px;
+				padding: 32px;
+				text-align: center;
+				margin: 20px;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+			}
+
+			.testimonial-card p {
+				font-style: italic;
+				color: #2c3e50;
+			}
+
+			.client-name {
+				margin-top: 16px;
+				font-weight: 600;
+				color: #c73b2b;
+			}
+
+			/* 展会资讯列表 */
+			.expo-news-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 24px;
+				margin: 40px 0;
+			}
+
+			.news-item {
+				background: #f8fafc;
+				border-radius: 20px;
+				padding: 20px;
+				transition: 0.2s;
+				cursor: pointer;
+			}
+
+			.news-date {
+				color: #c73b2b;
+				font-size: 0.8rem;
+				margin-bottom: 8px;
+			}
+
+			/* ---------- 灯箱样式 ---------- */
+			.lightbox {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.9);
+				z-index: 1000;
+				justify-content: center;
+				align-items: center;
+				flex-direction: column;
+			}
+
+			.lightbox.active {
+				display: flex;
+			}
+
+			.lightbox-img {
+				max-width: 90%;
+				max-height: 80%;
+				object-fit: contain;
+				border-radius: 8px;
+				box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+			}
+
+			.lightbox-close {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				font-size: 2rem;
+				color: white;
+				cursor: pointer;
+				background: none;
+				border: none;
+				z-index: 1001;
+			}
+
+			.lightbox-prev,
+			.lightbox-next {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				font-size: 2rem;
+				color: white;
+				background: rgba(0, 0, 0, 0.5);
+				width: 50px;
+				height: 50px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transition: 0.2s;
+			}
+
+			.lightbox-prev:hover,
+			.lightbox-next:hover {
+				background: rgba(0, 0, 0, 0.8);
+			}
+
+			.lightbox-prev {
+				left: 20px;
+			}
+
+			.lightbox-next {
+				right: 20px;
+			}
+
+			@media (max-width: 768px) {
+
+				.lightbox-prev,
+				.lightbox-next {
+					width: 40px;
+					height: 40px;
+					font-size: 1.5rem;
+				}
+
+			}
+
+			/* @media (max-width: 1024px) {
+				.mega-menu {
+					width: 90vw;
+					left: 50%;
+					transform: translateX(-50%);
+				}
+			} */
+
 			@media (max-width: 900px) {
+				/* .nav-menu {
+					display: none;
+					width: 100%;
+					flex-direction: column;
+					background: white;
+					padding: 20px;
+					border-radius: 20px;
+					gap: 20px;
+				}
+
+				.nav-menu.open {
+					display: flex;
+				}
+
+				.mobile-toggle {
+					display: block;
+				}
+
+				.mega-menu {
+					position: static;
+					width: 100%;
+					transform: none;
+					left: auto;
+					box-shadow: none;
+					padding: 16px 0 0 20px;
+					opacity: 1;
+					visibility: visible;
+					display: none;
+				}
+
+				.nav-item:hover .mega-menu {
+					display: block;
+				} */
+
 				.container {
 					padding: 0 20px;
 				}
+
 				.swiper {
 					height: 350px;
 				}
+
 			}
 
 			.mySwiper .swiper-button-next,
 			.mySwiper .swiper-button-prev {
 				color: #DDD16E;
+				/* 切换轮播图图标颜色 */
 			}
 
+			/* 未选中的小圆点 */
 			.mySwiper .swiper-pagination-bullet {
 				background: #ffffff;
+				/* 默认白点 */
 				opacity: 0.5;
 			}
 
+			/* 当前选中的小圆点 */
 			.mySwiper .swiper-pagination-bullet-active {
 				background: #DDD16E;
+				/* 选中时变成黄色 */
 				opacity: 1;
 			}
 
@@ -185,8 +360,7 @@
 		</style>
 	</head>
 	<body>
-		<div id="navbar-placeholder" style="min-height: 82px; background: #ffffff;"></div>
-
+		<div id="navbar-placeholder"></div>
 		<!-- 轮播图 -->
 		<div class="swiper mySwiper">
 			<div class="swiper-wrapper">
@@ -210,7 +384,7 @@
 			<div class="swiper-button-prev"></div>
 		</div>
 
-		<!-- 案例展示区域 -->
+		<!-- 案例展示区域 (首页图片+可点击) -->
 		<div class="container" id="caseShow">
 			<div class="section-title">
 				<h3>设计案例</h3><small>不同行业 / 不同规模展台精选</small>
@@ -218,7 +392,19 @@
 			<div class="case-grid" id="caseGrid"></div>
 		</div>
 
-		<!-- 选择我们的理由 -->
+		<!-- 新增：公司文化展厅设计案例 -->
+		<!-- <div class="container">
+    <div class="section-title"><h3>公司文化展厅设计案例</h3><small>企业展厅 / 文化长廊 / 荣誉墙设计</small></div>
+    <div class="case-grid" id="hallGrid"></div>
+</div> -->
+
+		<!-- 新增：扩展业务 · 文化墙案例 -->
+		<!-- <div class="container">
+    <div class="section-title"><h3>文化墙案例</h3><small>企业文化墙 / 荣誉墙 / 展厅文化设计</small></div>
+    <div class="case-grid" id="whqGrid"></div>
+</div> -->
+
+		<!-- 选择我们的理由 (5个核心点) -->
 		<div class="feature-section">
 			<div class="container">
 				<div class="section-title">
@@ -249,13 +435,44 @@
 			</div>
 		</div>
 
+		<!-- 客户好评（保持不变） -->
+		<!-- <div class="testimonial-slider">
+    <div class="container">
+        <div class="section-title"><h3>客户好评</h3><small>来自合作伙伴的真实反馈</small></div>
+        <div class="swiper testimonialSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><div class="testimonial-card"><p>“团队非常专业，展台效果超出预期，展会现场人流爆棚！”</p><div class="client-name">—— 华为技术有限公司</div></div></div>
+                <div class="swiper-slide"><div class="testimonial-card"><p>“从设计到搭建只用了20天，品质无可挑剔，下次展会继续合作。”</p><div class="client-name">—— 宁德时代新能源</div></div></div>
+                <div class="swiper-slide"><div class="testimonial-card"><p>“设计理念新颖，施工细节到位，助我们拿下大客户订单。”</p><div class="client-name">—— 迈瑞医疗</div></div></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</div> -->
+
+		<!-- 展会资讯列表 (全国各地展会) -->
+		<!-- <div class="container">
+			<div class="section-title">
+				<h3>近期展会信息</h3><small>全国重点展会排期，抢先预订展位</small>
+			</div>
+			<div class="expo-news-grid" id="expoNewsGrid"></div>
+		</div> -->
+
 		<!-- 页脚 -->
 		<div id="footer-placeholder"></div>
+
+		<!-- 灯箱结构 -->
+		<div id="lightbox" class="lightbox">
+			<button class="lightbox-close"><i class="fas fa-times"></i></button>
+			<button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+			<img class="lightbox-img" alt="放大图片">
+			<button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+		</div>
 
 		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 		<script>
-			// 案例数据
+			// 案例数据：与 case.html 中的前四个案例保持一致
 			const cases = [{
 					id: 1,
 					img: "images/case/case1-1.jpg",
@@ -270,64 +487,55 @@
 				},
 				{
 					id: 3,
+					category: "chaBoHui",
+					size: "small",
+					built: false,
 					img: "images/case/case3-1.jpg",
 					title: "罗兰多水晶制品 · 茶博会",
 					desc: "以黑白为基底，鎏金标识点睛，演绎雅致的轻奢格调。",
 				},
 				{
 					id: 4,
+					category: "shicai",
+					size: "small",
+					built: false,
 					img: "images/case/case4-1.jpg",
 					title: "金山石材 · 厦门石材展",
 					desc: "石材工具行业展位，利用红黑白斜切块面出工业感，硬朗直接。"
 				}
 			];
 
-			// 渲染案例，背景图用 data-bg 懒加载
 			function renderCases() {
 				const grid = document.getElementById("caseGrid");
-				if (!grid) return;
-
-				grid.innerHTML = cases.map(c => `
-					<div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
-						<div class="case-img watermark" data-bg="${c.img}"></div>
-						<div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
-					</div>
-				`).join('');
-
-				lazyLoadBackgroundImages('#caseGrid .case-img');
+				if (grid) grid.innerHTML = cases.map(c => `
+            <div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
+                <div class="case-img watermark" style="background-image: url('${c.img}');"></div>
+                <div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
+            </div>
+        `).join('');
 			}
 
-			// 背景图懒加载
+			// 懒加载背景图片
 			function lazyLoadBackgroundImages(selector) {
 				const images = document.querySelectorAll(selector);
-				if (!images.length) return;
-
-				if ('IntersectionObserver' in window) {
-					const observer = new IntersectionObserver((entries) => {
-						entries.forEach(entry => {
-							if (entry.isIntersecting) {
-								const img = entry.target;
-								const src = img.getAttribute('data-bg');
-								if (src) {
-									img.style.backgroundImage = `url('${src}')`;
-									img.removeAttribute('data-bg');
-									observer.unobserve(img);
-								}
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							const img = entry.target;
+							const src = img.getAttribute('data-src');
+							if (src) {
+								img.style.backgroundImage = `url('${src}')`;
+								observer.unobserve(img);
 							}
-						});
-					}, {
-						rootMargin: '200px'
+						}
 					});
-
-					images.forEach(img => observer.observe(img));
-				} else {
-					images.forEach(img => {
-						const src = img.getAttribute('data-bg');
-						if (src) img.style.backgroundImage = `url('${src}')`;
-					});
-				}
+				}, {
+					rootMargin: '100px'
+				});
+				images.forEach(img => observer.observe(img));
 			}
 
+			
 			// 轮播图初始化
 			new Swiper('.mySwiper', {
 				loop: true,
@@ -344,6 +552,11 @@
 			});
 
 			renderCases();
+			renderHallCases();
+			renderWhq();
+			renderExpoNews();
+			initLightbox();
+			// 移动端菜单初始化已在 common.js 中完成，无需重复调用
 		</script>
 		<script src="common.js"></script>
 		<script src="load-nav.js"></script>
