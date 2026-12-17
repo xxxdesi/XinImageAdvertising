@@ -2,204 +2,242 @@
 
 /* 全局容器（已存在，确保 footer 内也使用同一容器） */
 .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 32px;  /* 关键：左右内边距保证内容不贴边 */
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 32px;
+	/* 关键：左右内边距保证内容不贴边 */
 }
 
 /* 主导航栏样式 */
 .main-navbar {
-    background: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-/*    position: sticky;
+	background: #ffffff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+	/*    position: sticky;
     top: 0;
     z-index: 100; */
-    padding: 12px 0;
-}
-.nav-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
-.logo-area {
-    display: flex;
-    flex-direction: column;
-}
-.logo-text {
-    font-size: 1.5rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #1e4a6e, #c73b2b);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    cursor: pointer;
-}
-.logo-sub {
-    font-size: 0.7rem;
-    color: #6c86a3;
-}
-.nav-menu {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    align-items: center;
-}
-.nav-item {
-    position: relative;
-	z-index: 10000; /* 保证鼠标悬浮时有最高层级 */
-}
-.nav-item > a {
-    text-decoration: none;
-    font-weight: 500;
-    color: #1e2f3e;
-    padding: 8px 0;
-    display: inline-block;
-    transition: 0.2s;
-    font-size: 0.95rem;
-}
-.nav-item > a .nav-arrow {
-    display: none;/* 默认隐藏箭头 */
+	padding: 12px 0;
 }
 
-.nav-item > a:hover,
-.nav-item.active > a {
-    color: #c73b2b;
+.nav-container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+.logo-area {
+	display: flex;
+	flex-direction: column;
+}
+
+.logo-text {
+	font-size: 1.5rem;
+	font-weight: 800;
+	background: linear-gradient(135deg, #1e4a6e, #c73b2b);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	cursor: pointer;
+}
+
+.logo-sub {
+	font-size: 0.7rem;
+	color: #6c86a3;
+}
+
+.nav-menu {
+	display: flex;
+	gap: 28px;
+	list-style: none;
+	align-items: center;
+}
+
+.nav-item {
+	position: relative;
+	z-index: 10000;
+	/* 保证鼠标悬浮时有最高层级 */
+}
+
+.nav-item>a {
+	text-decoration: none;
+	font-weight: 500;
+	color: #1e2f3e;
+	padding: 8px 0;
+	display: inline-block;
+	transition: 0.2s;
+	font-size: 0.95rem;
+}
+
+.nav-item>a .nav-arrow {
+	display: none;
+	/* 默认隐藏箭头 */
+}
+
+.nav-item>a:hover,
+.nav-item.active>a {
+	color: #c73b2b;
 }
 
 /* 巨型下拉菜单 */
 .mega-menu {
-    position: absolute;
-    top: 45px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 200px;                /* 从 420px 缩小到 320px */
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.25s ease;
-    z-index: 200;
-    border: 1px solid #eef2f8;
-    padding: 12px;               /* 内边距略微减小 */
-	z-index: 10001 !important; /* 保证下拉出来的面板有最高层级 */
+	position: absolute;
+	top: 45px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 200px;
+	/* 从 420px 缩小到 320px */
+	background: #ffffff;
+	border-radius: 20px;
+	box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.25s ease;
+	z-index: 200;
+	border: 1px solid #eef2f8;
+	padding: 12px;
+	/* 内边距略微减小 */
+	z-index: 10001 !important;
+	/* 保证下拉出来的面板有最高层级 */
 }
+
 .nav-item:hover .mega-menu {
-    opacity: 1;
-    visibility: visible;
-    top: 40px;
+	opacity: 1;
+	visibility: visible;
+	top: 40px;
 }
+
 .mega-section {
-    margin-bottom: 8px;
+	margin-bottom: 8px;
 }
+
 .mega-section h4 {
-    font-size: 0.95rem;
-    color: #1e4a6e;
-    border-left: 3px solid #c73b2b;
-    padding-left: 10px;
-    margin-bottom: 8px;
+	font-size: 0.95rem;
+	color: #1e4a6e;
+	border-left: 3px solid #c73b2b;
+	padding-left: 10px;
+	margin-bottom: 8px;
 }
+
 .mega-links {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 }
+
 .mega-link-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 8px;
-    border-radius: 12px;
-    transition: 0.2s;
-    cursor: pointer;
-    text-decoration: none;
-    color: #2c3e50;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 8px;
+	border-radius: 12px;
+	transition: 0.2s;
+	cursor: pointer;
+	text-decoration: none;
+	color: #2c3e50;
 }
+
 .mega-link-item:hover {
-    background: #f8fafc;
+	background: #f8fafc;
 }
+
 .mega-link-item img {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    object-fit: cover;
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	object-fit: cover;
 }
+
 .mega-link-item .info h5 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-top: 8px;
-    margin-bottom: 0;
+	font-size: 0.8rem;
+	font-weight: 600;
+	margin-top: 8px;
+	margin-bottom: 0;
 }
+
 .mega-link-item .info p {
-    font-size: 0.65rem;
-    color: #6c86a3;
-    margin-top: 6px; 
-    margin-bottom: 8px; 
+	font-size: 0.65rem;
+	color: #6c86a3;
+	margin-top: 6px;
+	margin-bottom: 8px;
 }
 
 .mega-company {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #eef2f8;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #eef2f8;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
+
 .mega-company .mega-link-item {
-    padding-left: 0;
+	padding-left: 0;
 }
+
 .mobile-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.6rem;
-    cursor: pointer;
+	display: none;
+	background: none;
+	border: none;
+	font-size: 1.6rem;
+	cursor: pointer;
 	color: #42A3B6;
 }
 
 /* 页脚样式 - 确保左右有内边距，内容不靠边 */
 .footer {
-    background: #1D7EAB;
-    color: #ccdee9;
-    padding: 48px 0 24px;
-    margin-top: 60px;
+	background: #1D7EAB;
+	color: #ccdee9;
+	padding: 24px 0 24px;
+	margin-top: 60px;
 }
+
+/* 页脚二维码统一放大 */
+.footer img {
+	width: 110px !important;
+	height: 110px !important;
+	object-fit: cover;
+	border-radius: 8px;
+	display: block;
+	margin-top: 6px;
+}
+
 /* 注意：.footer .container 已经继承全局 .container 的 padding: 0 32px，无需重复 */
 .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 40px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 40px;
 }
+
 .footer a {
-    color: #bdd4e2;
-    text-decoration: none;
-    font-size: 0.85rem;
-    cursor: pointer;
-    display: inline-block;
-    margin: 5px 0;
+	color: #bdd4e2;
+	text-decoration: none;
+	font-size: 0.85rem;
+	cursor: pointer;
+	display: inline-block;
+	margin: 5px 0;
 }
+
 .footer a:hover {
-    color: white;
+	color: white;
 }
 
 /* 响应式 */
 @media (max-width: 1200px) {
-    .mega-menu {
-        width: 190px;
-        left: 50%;
-        transform: translateX(-50%);
-    }
+	.mega-menu {
+		width: 190px;
+		left: 50%;
+		transform: translateX(-50%);
+	}
 }
 
 /* @media (max-width: 900px) { */
-	 /* 导航栏本身允许纵向滚动，防止内容多时卡死 */
-    /* .main-navbar {
+/* 导航栏本身允许纵向滚动，防止内容多时卡死 */
+/* .main-navbar {
         max-height: 100vh;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     } */
-    /* .nav-menu {
+/* .nav-menu {
         display: none;
         width: 100%;
         flex-direction: column;
@@ -230,120 +268,207 @@
     }
     .container {
         padding: 0 20px;   /* 移动端减小内边距 */
-  /*  } */
+/*  } */
 /* } */
 @media (max-width: 900px) {
-    /* 导航栏允许滚动，防止内容过多卡死 */
-    .main-navbar {
-        max-height: 100vh;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-    }
 
-    .nav-container {
-        flex-wrap: wrap;
-    }
+	/* 导航栏允许滚动，防止内容过多卡死 */
+	.main-navbar {
+		max-height: 100vh;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+	}
 
-    .nav-menu {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        background: white;
-        padding: 16px;
-        border-radius: 16px;
-        gap: 10px;
-        box-sizing: border-box;
-        max-height: calc(100vh - 90px);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        margin-top: 10px;
-    }
+	.nav-container {
+		flex-wrap: wrap;
+	}
 
-    .nav-menu.open {
-        display: flex;
-    }
+	.nav-menu {
+		display: none;
+		width: 100%;
+		flex-direction: column;
+		background: white;
+		padding: 16px;
+		border-radius: 16px;
+		gap: 10px;
+		box-sizing: border-box;
+		max-height: calc(100vh - 90px);
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		margin-top: 10px;
+	}
 
-    .mobile-toggle {
-        display: block;
-        color: #42A3B6;
-    }
+	.nav-menu.open {
+		display: flex;
+	}
 
-    .nav-item {
-        width: 100%;
-        z-index: auto;
-    }
+	.mobile-toggle {
+		display: block;
+		color: #42A3B6;
+	}
 
-    .nav-item > a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 10px 4px;
-        box-sizing: border-box;
-    }
+	.nav-item {
+		width: 100%;
+		z-index: auto;
+	}
 
-    /* 手机端显示展开箭头 */
-    .nav-item > a .nav-arrow {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        flex-shrink: 0;
-        color: #42A3B6;
-        transition: transform 0.2s;
-    }
+	.nav-item>a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding: 10px 4px;
+		box-sizing: border-box;
+	}
 
-    /* 展开时箭头旋转180度 */
-    .nav-item.mega-open > a .nav-arrow {
-        transform: rotate(180deg);
-    }
+	/* 手机端显示展开箭头 */
+	.nav-item>a .nav-arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		flex-shrink: 0;
+		color: #42A3B6;
+		transition: transform 0.2s;
+	}
 
-    /* 手机端下拉菜单改流式布局，默认隐藏 */
-    .mega-menu {
-        position: static !important;
-        width: 100% !important;
-        transform: none !important;
-        left: auto !important;
-        right: auto !important;
-        top: auto !important;
-        box-shadow: none !important;
-        border: none !important;
-        padding: 8px 0 8px 12px !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        display: none;
-        box-sizing: border-box;
-        z-index: auto !important;
-    }
+	/* 展开时箭头旋转180度 */
+	.nav-item.mega-open>a .nav-arrow {
+		transform: rotate(180deg);
+	}
 
-    /* 只有加了 mega-open 才展开 */
-    .nav-item.mega-open > .mega-menu {
-        display: block !important;
-    }
+	/* 手机端下拉菜单改流式布局，默认隐藏 */
+	.mega-menu {
+		position: static !important;
+		width: 100% !important;
+		transform: none !important;
+		left: auto !important;
+		right: auto !important;
+		top: auto !important;
+		box-shadow: none !important;
+		border: none !important;
+		padding: 8px 0 8px 12px !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+		display: none;
+		box-sizing: border-box;
+		z-index: auto !important;
+	}
 
-    /* 禁用手机端 hover 自动展开，避免卡住收不回 */
-    .nav-item:hover > .mega-menu {
-        display: none !important;
-    }
+	/* 只有加了 mega-open 才展开 */
+	.nav-item.mega-open>.mega-menu {
+		display: block !important;
+	}
 
-    .nav-item.mega-open:hover > .mega-menu {
-        display: block !important;
-    }
+	/* 禁用手机端 hover 自动展开，避免卡住收不回 */
+	.nav-item:hover>.mega-menu {
+		display: none !important;
+	}
 
-    /* 防止内部元素撑出屏幕导致显示不全 */
-    .mega-menu * {
-        max-width: 100%;
-        box-sizing: border-box;
-    }
+	.nav-item.mega-open:hover>.mega-menu {
+		display: block !important;
+	}
 
-    /* “了解我们”里的横向布局在手机端改竖排 */
-    .mega-menu > div[style*="display: flex"] {
-        flex-direction: column !important;
-        gap: 10px !important;
-    }
+	/* 防止内部元素撑出屏幕导致显示不全 */
+	.mega-menu * {
+		max-width: 100%;
+		box-sizing: border-box;
+	}
 
-    .container {
-        padding: 0 20px;
-    }
+	/* “了解我们”里的横向布局在手机端改竖排 */
+	.mega-menu>div[style*="display: flex"] {
+		flex-direction: column !important;
+		gap: 10px !important;
+	}
+
+	.container {
+		padding: 0 20px;
+	}
+
+	@media (max-width: 768px) {
+		.footer {
+			padding: 24px 0 16px;
+			margin-top: 30px;
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			/* 两列 */
+			gap: 16px 24px;
+			align-items: start;
+			/* 顶部对齐，消除中间大空隙 */
+		}
+
+		/* 把“关注我们”并入左列，不再单独占一行 */
+		.footer-grid>div:nth-child(3) {
+			grid-column: 1 / 2;
+			margin-top: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 6px;
+		}
+
+
+		/* 第一个块本身不需要太大下边距 */
+		.footer-grid>div:nth-child(1) {
+			margin-bottom: 0;
+		}
+
+		/* 快速链接放右列 */
+		.footer-grid>div:nth-child(2) {
+			grid-column: 2 / 3;
+			grid-row: 1 / span 2;
+			/* 让快速链接横跨两行，顶部对齐左列 */
+		}
+
+		.footer-grid>div:nth-child(3) h4 {
+			margin: 8px 0 4px;
+			font-size: 0.9rem;
+		}
+
+		.footer-grid>div:nth-child(3) p {
+			margin: 0;
+			font-size: 0.78rem;
+			display: flex;
+			align-items: center;
+			gap: 4px;
+		}
+
+		/* 二维码放大，并紧贴官方微信下方 */
+		.footer-grid>div:nth-child(3) img {
+			width: 90px !important;
+			height: 90px !important;
+			object-fit: cover;
+			border-radius: 8px;
+			display: block;
+			margin: 4px 0 0 0;
+		}
+
+
+		.footer-grid h4 {
+			font-size: 0.9rem;
+			margin: 0 0 6px;
+		}
+
+		.footer-grid p {
+			font-size: 0.78rem;
+			line-height: 1.5;
+			margin: 0;
+		}
+
+		.footer a {
+			font-size: 0.78rem;
+			margin: 2px 0;
+		}
+
+		/* 版权行 */
+		.footer .container[style*="text-align:center"] {
+			margin-top: 14px !important;
+			padding-top: 12px !important;
+			font-size: 0.72rem;
+		}
+	}
 }
