@@ -138,10 +138,14 @@
 					<div class="filter-tab" data-category="all">全部行业</div>
 					<div class="filter-tab" data-category="foju">佛具展</div>
 					<div class="filter-tab" data-category="shicai">石材展</div>
+					<div class="filter-tab" data-category="yaoji">药机展</div>
+					<div class="filter-tab" data-category="yanjing">眼镜展</div>
+					<div class="filter-tab" data-category="food">食品展</div>
 					<div class="filter-tab" data-category="gongBoHui">工博会</div>
 					<div class="filter-tab" data-category="yuBoHui">渔博会</div>
 					<div class="filter-tab" data-category="wenBoHui">文博会</div>
 					<div class="filter-tab" data-category="chaBoHui">茶博会</div>
+					<div class="filter-tab" data-category="tiBoHui">体博会</div>
 					<!-- <div class="filter-tab" data-category="all">全部行业</div>
             <div class="filter-tab" data-category="tech">科技电子/机械设备</div>
             <div class="filter-tab" data-category="beauty">美容美妆</div>
@@ -151,14 +155,14 @@
 				</div>
 			</div>
 
-			<div class="filter-group">
+			<!-- <div class="filter-group">
 				<div class="filter-tabs" id="sizeTabs">
 					<div class="filter-tab" data-size="all">全部规模</div>
 					<div class="filter-tab" data-size="small">小型 (≤40㎡)</div>
 					<div class="filter-tab" data-size="medium">中型 (40-60㎡)</div>
 					<div class="filter-tab" data-size="large">大型 (>60㎡)</div>
 				</div>
-			</div>
+			</div> -->
 
 			<!-- <div class="filter-group">
         <div class="filter-tabs" id="builtTabs">
@@ -182,7 +186,7 @@
 					built: false,
 					img: "images/case/case1-1.jpg",
 					title: "福建农林大学 · 厦门文博会",
-					desc: "红色铸魂，学府育人，红色文化与校园形象共生"
+					desc: "红色铸魂，学府育人，红色文化与校园形象共生。"
 				},
 				{
 					id: 2,
@@ -191,16 +195,16 @@
 					built: false,
 					img: "images/case/case2-1.jpg",
 					title: "酉园 · 厦门佛具展",
-					desc: "木格栅背透光，白墙留白，一道圆门引视线入内"
+					desc: "木格栅背透光，白墙留白，一道圆门引视线入内。"
 				},
 				{
 					id: 3,
-					category: "chaBoHui",
-					size: "small",
+					category: "wenBoHui",
+					size: "medium",
 					built: false,
 					img: "images/case/case3-1.jpg",
-					title: "罗兰多水晶制品 · 茶博会",
-					desc: "以黑白为基底，鎏金标识点睛，演绎雅致的轻奢格调。"
+					title: "只兰 · 上海文博会",
+					desc: "米白肌理墙配原木立柱，全台克制留白，体现自然干净的调性。"
 				},
 				{
 					id: 4,
@@ -213,12 +217,12 @@
 				},
 				{
 					id: 5,
-					category: "wenBoHui",
-					size: "medium",
+					category: "chaBoHui",
+					size: "small",
 					built: false,
 					img: "images/case/case5-1.jpg",
-					title: "渼天芳香医药科技 · 上海文博会",
-					desc: "米白肌理墙配原木立柱，全台克制留白，体现自然干净的调性。"
+					title: "盒气 · 茶博会",
+					desc: "以纯白为基底，品牌红标识点睛，简约而不失格调。"
 				},
 				{
 					id: 6,
@@ -238,19 +242,78 @@
 					title: "富貴香業 · 厦门佛具展",
 					desc: "黑底门头配鎏金书法品牌名，四角回纹框出中式边界。"
 				},
-				// {
-				// 	id: 8,
-				// 	category: "tech",
-				// 	size: "medium",
-				// 	built: false,
-				// 	img: "images/case/case8-1.jpg",
-				// 	title: "汇川技术 · 中国青岛国际工业自动化技术及装备展",
-				// 	desc: "双色搭配，合展设计，面积72㎡"
-				// },
-				// { id: 9, category: "tech", size: "small", built: true, img: "images/case/case9-1.jpg", title: "某科技公司 · 36㎡展台", desc: "小面积也能出彩，功能分区合理，面积36㎡" },
-				// { id: 10, category: "medical", size: "medium", built: false, img: "images/case/case10-1.jpg", title: "某医疗企业 · 150㎡展台", desc: "紧凑布局，展示空间最大化，面积150㎡" },
-				// { id: 11, category: "daily_goods", size: "large", built: true, img: "images/case/case11-1.jpg", title: "某汽车品牌 · 600㎡展台", desc: "双层结构，品牌形象突出，面积600㎡" },
-				// { id: 12, category: "tech", size: "large", built: true, img: "images/case/case12-1.jpg", title: "某科技巨头 · 800㎡展台", desc: "沉浸式体验，科技感十足，面积800㎡" }
+				{
+					id: 8,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case8-1.jpg",
+					title: "秋盛佛具 · 厦门佛具展",
+					desc: "方正规整，庄重中式，红色为主，凸显传统氛围。"
+				},
+				{
+					id: 9,
+					category: "yaoji",
+					size: "medium",
+					built: false,
+					img: "images/case/case9-1.jpg",
+					title: "锦州华鑫 · 厦门药机展",
+					desc: "工业风机械设备类展台，红白配色，大气稳重。"
+				},
+				{
+					id: 10,
+					category: "foju",
+					size: "medium",
+					built: false,
+					img: "images/case/case10-1.jpg",
+					title: "语香工艺品 · 厦门佛具展",
+					desc: "双开口转角展位，以青蓝色为主，整体氛围雅致清新。"
+				},
+				{
+					id: 11,
+					category: "chaBoHui",
+					size: "medium",
+					built: false,
+					img: "images/case/case11-1.jpg",
+					title: "拙鱼 · 厦门茶博会",
+					desc: "亮草绿色搭配黑色木格栅，视觉冲击力强，简约干净。"
+				},
+				{
+					id: 12,
+					category: "yaoji",
+					size: "medium",
+					built: false,
+					img: "images/case/case12-1.jpg",
+					title: "富阳康华 · 厦门药机展",
+					desc: "科技工业风，整体契合医药机械严谨、可靠的行业气质。"
+				},
+				{
+					id: 13,
+					category: "yaoji",
+					size: "medium",
+					built: false,
+					img: "images/case/case13-1.jpg",
+					title: "南京思沃 · 厦门药机展",
+					desc: "开放式通透布局，品牌信息集中，现代感强，灯光氛围感好。"
+				},
+				{
+					id: 14,
+					category: "yaoji",
+					size: "medium",
+					built: false,
+					img: "images/case/case14-1.jpg",
+					title: "四川新遂 · 厦门药机展",
+					desc: "弧形门头，红白经典配色，简洁大气。"
+				},
+				{
+					id: 15,
+					category: "shicai",
+					size: "small",
+					built: false,
+					img: "images/case/case15-1.jpg",
+					title: "KYNKO · 厦门石材展",
+					desc: "主色深灰搭配橙、白色，对比强烈，硬朗醒目，契合品牌气质。"
+				},
 			];
 
 			let currentCategory = "all";
@@ -277,7 +340,7 @@
                     <div class="case-info">
                         <h4>${c.title}</h4>
                         <p>${c.desc}</p>
-                        <span class="case-badge">面积：${c.size === "small" ? "≤40㎡" : (c.size === "medium" ? "40-60㎡" : ">60㎡")}</span>
+                        <!-- <span class="case-badge">面积：${c.size === "small" ? "≤40㎡" : (c.size === "medium" ? "40-60㎡" : ">60㎡")}</span> -->
                         ${c.built ? '<span class="case-badge built-badge"></span>' : ''}
                     </div>
                 </div>
@@ -329,7 +392,8 @@
 				const categoryParam = params.get('category');
 				const sizeParam = params.get('size');
 				const builtParam = params.get('built');
-				if (categoryParam && ['foju', 'shicai', 'gongBoHui', 'yuBoHui', 'wenBoHui', 'chaBoHui'].includes(categoryParam)) {
+				if (categoryParam && ['foju', 'shicai', 'yaoji', 'gongBoHui', 'yuBoHui', 'wenBoHui', 'chaBoHui'].includes(
+						categoryParam)) {
 					setActiveCategory(categoryParam);
 				} else {
 					setActiveCategory('all');
