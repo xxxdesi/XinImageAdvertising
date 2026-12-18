@@ -360,6 +360,9 @@
 		</style>
 	</head>
 	<body>
+		<div id="pageLoading" class="page-loading">
+		    <div class="page-loading-spinner"></div>
+		</div>
 		<div id="navbar-placeholder"></div>
 		<!-- 轮播图 -->
 		<div class="swiper mySwiper">
@@ -534,6 +537,44 @@
 				});
 				images.forEach(img => observer.observe(img));
 			}
+			
+			(function () {
+			    const loading = document.getElementById('pageLoading');
+			
+			    function hideLoading() {
+			        if (!loading) return;
+			        loading.classList.add('hide');
+			        setTimeout(() => loading.remove(), 350);
+			    }
+			
+			    function checkReady() {
+			        const navReady = document.querySelector('.main-navbar');
+			        const firstSlide = document.querySelector('.mySwiper .swiper-slide');
+			        const firstBg = firstSlide ? getComputedStyle(firstSlide).backgroundImage : '';
+			
+			        // 导航已经注入，且轮播图有背景图
+			        if (navReady && firstBg && firstBg !== 'none') {
+			            hideLoading();
+			            return true;
+			        }
+			        return false;
+			    }
+			
+			    // 每 100ms 检查一次，最多等 3 秒，避免卡死
+			    let tries = 0;
+			    const timer = setInterval(() => {
+			        tries++;
+			        if (checkReady() || tries > 30) {
+			            clearInterval(timer);
+			            hideLoading();
+			        }
+			    }, 100);
+			
+			    // 保险：首屏图片加载事件
+			    window.addEventListener('load', () => {
+			        setTimeout(hideLoading, 300);
+			    });
+			})();
 
 			
 			// 轮播图初始化
