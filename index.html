@@ -547,34 +547,67 @@
 			        setTimeout(() => loading.remove(), 350);
 			    }
 			
-			    function checkReady() {
-			        const navReady = document.querySelector('.main-navbar');
+			    let navReady = false;
+			        let logoReady = false;
+			        let firstSlideReady = false;
+			    
+			        function tryHide() {
+			            if (navReady && logoReady && firstSlideReady) {
+			                hideLoading();
+			            }
+			        }
+			    
+			        // 导航注入完成
+			        window.addEventListener('navReady', () => {
+			            navReady = true;
+			    
+			            const logo = document.querySelector('.main-navbar .logo-area img');
+			            if (logo) {
+			                if (logo.complete && logo.naturalWidth > 0) {
+			                    logoReady = true;
+			                } else {
+			                    logo.addEventListener('load', () => {
+			                        logoReady = true;
+			                        tryHide();
+			                    });
+			                    logo.addEventListener('error', () => {
+			                        logoReady = true; // 图片失败也放行，避免一直卡住
+			                        tryHide();
+			                    });
+			                }
+			            } else {
+			                logoReady = true;
+			            }
+			            tryHide();
+			        });
+			    
+			        // 首屏第一张轮播图背景图加载
 			        const firstSlide = document.querySelector('.mySwiper .swiper-slide');
-			        const firstBg = firstSlide ? getComputedStyle(firstSlide).backgroundImage : '';
-			
-			        // 导航已经注入，且轮播图有背景图
-			        if (navReady && firstBg && firstBg !== 'none') {
-			            hideLoading();
-			            return true;
+			        if (firstSlide) {
+			            const bg = getComputedStyle(firstSlide).backgroundImage;
+			            const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+			    
+			            if (match && match[1]) {
+			                const img = new Image();
+			                img.onload = () => {
+			                    firstSlideReady = true;
+			                    tryHide();
+			                };
+			                img.onerror = () => {
+			                    firstSlideReady = true; // 失败也放行
+			                    tryHide();
+			                };
+			                img.src = match[1];
+			            } else {
+			                firstSlideReady = true;
+			            }
+			        } else {
+			            firstSlideReady = true;
 			        }
-			        return false;
-			    }
-			
-			    // 每 100ms 检查一次，最多等 3 秒，避免卡死
-			    let tries = 0;
-			    const timer = setInterval(() => {
-			        tries++;
-			        if (checkReady() || tries > 30) {
-			            clearInterval(timer);
-			            hideLoading();
-			        }
-			    }, 100);
-			
-			    // 保险：首屏图片加载事件
-			    window.addEventListener('load', () => {
-			        setTimeout(hideLoading, 300);
-			    });
-			})();
+			    
+			        // 兜底：最多 5 秒强制显示，避免图片太慢一直白屏
+			        setTimeout(hideLoading, 5000);
+			    })();
 
 			
 			// 轮播图初始化
