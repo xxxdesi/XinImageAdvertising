@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>企业展厅 - 鑫形象设计</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="gallery.css">
+    <style>
+        /* 展厅页面专属样式，沿用 gallery.css 的 .ad-* 和 .lightbox */
+        .ad-section {
+            margin: 80px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .ad-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .ad-header h2 {
+            font-size: 2rem;
+            color: #1e4a6e;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .ad-header p {
+            color: #6c86a3;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .ad-header h2 {
+                font-size: 1.6rem;
+            }
+            .ad-header p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container">
+        <!-- 模块一：正味生物企业展厅设计 -->
+        <div class="ad-section" id="hall1">
+            <div class="ad-header">
+                <h2>正味生物企业展厅设计</h2>
+                <p>以白色为底、绿色元素贯穿全馆，塑造健康、科技、专业的企业形象。墙面采用圆角造型和模块化信息展板，干净现代，突出生物科技、食品原料的行业属性。</p>
+            </div>
+            <div class="ad-carousel" id="zt1Carousel">
+                <div class="ad-main-image-wrapper" onclick="openLightbox('zt1')">
+                    <img src="images/case/hall/zt1-1.jpg" alt="正味生物企业展厅设计" class="ad-main-image" id="zt1MainImg"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2224%22>图片加载失败</text></svg>';">
+                </div>
+                <div class="ad-thumbnails" id="zt1Thumbnails">
+                    <div class="ad-thumb active" onclick="changeImage('zt1', 1)">
+                        <img src="images/case/hall/zt1-1.jpg"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+                    </div>
+                    <div class="ad-thumb" onclick="changeImage('zt1', 2)">
+                        <img src="images/case/hall/zt1-2.jpg"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+                    </div>
+                    <div class="ad-thumb" onclick="changeImage('zt1', 3)">
+                        <img src="images/case/hall/zt1-3.jpg"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+                    </div>
+					<div class="ad-thumb" onclick="changeImage('zt1', 4)">
+					    <img src="images/case/hall/zt1-4.jpg"
+					        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2270%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f0f4f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a0b0c0%22 font-size=%2212%22>加载失败</text></svg>';">
+					</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 预留：后续案例 zt2-1, zt2-2... -->
+        <!--
+        <div class="ad-section" id="hall2">
+            <div class="ad-header">
+                <h2>案例二标题</h2>
+                <p>案例二描述</p>
+            </div>
+            <div class="ad-carousel" id="zt2Carousel">
+                <div class="ad-main-image-wrapper" onclick="openLightbox('zt2')">
+                    <img src="images/case/hall/zt2-1.jpg" alt="案例二" class="ad-main-image" id="zt2MainImg"
+                        onerror="this.onerror=null; this.src='...';">
+                </div>
+                <div class="ad-thumbnails" id="zt2Thumbnails">
+                    <div class="ad-thumb active" onclick="changeImage('zt2', 1)"><img src="images/case/hall/zt2-1.jpg" onerror="..."></div>
+                    <div class="ad-thumb" onclick="changeImage('zt2', 2)"><img src="images/case/hall/zt2-2.jpg" onerror="..."></div>
+                </div>
+            </div>
+        </div>
+        -->
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- 灯箱 -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <button class="lightbox-prev" onclick="prevImage()"><i class="fas fa-chevron-left"></i></button>
+        <img class="lightbox-img" id="lightboxImg" alt="放大图片">
+        <button class="lightbox-next" onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="load-nav.js"></script>
+
+    <script>
+        let currentType = 'zt1';
+        let currentIndex = 0;
+
+        // 图片前缀映射：zt1 -> zt1-, zt2 -> zt2-
+        function getPrefix(type) {
+            return type + '-';
+        }
+
+        // 切换图片逻辑
+        function changeImage(type, index) {
+            const mainImg = document.getElementById(type + 'MainImg');
+            if (mainImg) {
+                mainImg.src = `images/case/hall/${getPrefix(type)}${index}.jpg`;
+            }
+
+            const thumbnails = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`);
+            thumbnails.forEach((thumb, i) => {
+                if (i === index - 1) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+
+            if (type === currentType) {
+                currentIndex = index - 1;
+            }
+        }
+
+        // 获取指定模块的所有图片路径（根据缩略图数量）
+        function getImageList(type) {
+            const count = document.querySelectorAll(`#${type}Thumbnails .ad-thumb`).length;
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                list.push(`images/case/hall/${getPrefix(type)}${i}.jpg`);
+            }
+            return list;
+        }
+
+        function openLightbox(type) {
+            currentType = type;
+            const activeThumb = document.querySelector(`#${type}Thumbnails .ad-thumb.active`);
+            const thumbs = Array.from(document.querySelectorAll(`#${type}Thumbnails .ad-thumb`));
+            currentIndex = activeThumb ? thumbs.indexOf(activeThumb) : 0;
+            if (currentIndex < 0) currentIndex = 0;
+
+            updateLightboxImage();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxImage() {
+            const list = getImageList(currentType);
+            const imgEl = document.getElementById('lightboxImg');
+            imgEl.src = list[currentIndex];
+
+            const prevBtn = document.querySelector('.lightbox-prev');
+            const nextBtn = document.querySelector('.lightbox-next');
+
+            if (list.length <= 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+            }
+        }
+
+        function prevImage() {
+            const list = getImageList(currentType);
+            currentIndex = (currentIndex - 1 + list.length) % list.length;
+            updateLightboxImage();
+        }
+
+        function nextImage() {
+            const list = getImageList(currentType);
+            currentIndex = (currentIndex + 1) % list.length;
+            updateLightboxImage();
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+    </script>
+</body>
+</html>

@@ -186,6 +186,14 @@
 					font-size: 1.5rem;
 				}
 			}
+
+			.no-more-images {
+				grid-column: 1 / -1;
+				text-align: center;
+				color: #9aa9b8;
+				font-size: 0.9rem;
+				padding: 20px 0;
+			}
 		</style>
 	</head>
 	<script src="load-nav.js"></script>
@@ -272,7 +280,7 @@
 					img: "images/case/case7-1.jpg",
 					title: "富貴香業 · 厦门佛具展",
 					desc: "制香品牌展位，整体走黑金中式路线。门头通长以黑底铺陈，中央金色书法大字落品牌名，四角压回纹角花，边框收束传统气度。全台黑、金、白三色，压重显高端，和沉香品类的沉稳气质对应。"
-					},
+				},
 				{
 					id: 8,
 					category: "foju",
@@ -345,6 +353,42 @@
 					title: "KYNKO · 厦门石材展",
 					desc: "主色深灰搭配品牌橙、白色，对比强烈，硬朗醒目，契合品牌气质；墙面内嵌多层发光陈列展架，用来摆放工具样品；右侧大屏展示产品图；左侧独立立式显示屏播放实操宣传视频。下方带储物柜，方便收纳货品。"
 				},
+				{
+					id: 16,
+					category: "foju",
+					size: "small",
+					built: false,
+					img: "images/case/case16-1.jpg",
+					title: "蔡松延国风饰品 · 厦门佛具展",
+					desc: "红 + 金配色大气喜庆，中式纹样元素贴合文玩、国风珠宝饰品赛道，突出工厂供应链、原创工艺的品牌优势。"
+				},
+				{
+					id: 17,
+					category: "gongBoHui",
+					size: "large",
+					built: false,
+					img: "images/case/case17-1.jpg",
+					title: "宏泰智能 · 厦门工博会",
+					desc: "桁架结构搭配环形发光造型，两侧悬挂品牌 LOGO，大气醒目；以黑、白搭配品牌红为主色调，线条利落；顶面环形灯组层次感强，充满科技感。造型现代大气，数字化氛围浓厚，贴合智能制造、工业自动化企业形象。"
+				},
+				{
+					id: 18,
+					category: "yuBoHui",
+					size: "large",
+					built: false,
+					img: "images/case/case18-1.jpg",
+					title: "闽渔汇能 · 厦门渔博会",
+					desc: "双层开放式门头，顶部红白条纹造型突出品牌；正面大字展示 “闽渔汇”，并清晰标注 “鲍鱼海参” 等主营品类，品牌与产品属性一眼可见。大面积产品图，展示直接，快速建立品类认知与品牌印象。"
+				},
+				{
+					id: 19,
+					category: "gongBoHui",
+					size: "medium",
+					built: false,
+					img: "images/case/case19-1.jpg",
+					title: "精析 · 厦门工博会",
+					desc: "门头中央嵌入双层环形发光灯组，蓝白圆环层层递进，科技感突出；桁架结构轻盈通透，让整体空间不显压抑。蓝、白、绿三色统一，线条简洁，灯光均匀，突出科技、精密、专业的品牌形象。"
+				},
 			];
 
 			const urlParams = new URLSearchParams(window.location.search);
@@ -365,7 +409,9 @@
 				const builtBadge = caseData.built ?
 					'<span class="case-badge built-badge" style="color:white; margin-left:10px;">  </span>' : '';
 
-				let galleryHtml = '';
+				let galleryHtml = `
+				    <div class="no-more-images" id="noMoreImages">暂无更多图片</div>
+				`;
 				galleryImages.forEach((imgPath, idx) => {
 					const imageNumber = idx + 2;
 					galleryHtml += `
@@ -395,7 +441,7 @@
             </div>
             <div class="gallery" id="galleryContainer">
                 ${galleryHtml}
-				<!--如需了解更多，欢迎联系我们。--!>
+				<!--如需了解更多，欢迎联系我们。-->
             </div>
             <button class="btn-primary" onclick="location.href='contact.html'">联系我们</button>
             <div><a href="case.html" class="back-link">← 返回案例列表</a></div>
