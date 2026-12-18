@@ -156,3 +156,86 @@ document.addEventListener('DOMContentLoaded', function () {
         lazyImages.forEach(img => img.src = img.getAttribute('data-src'));
     }
 });
+// ==========================================
+// 页面加载遮罩：等导航、logo、页面第一张图加载完再显示
+// ==========================================
+(function initPageLoading() {
+    let loading = document.getElementById('pageLoading');
+    if (!loading) {
+        loading = document.createElement('div');
+        loading.id = 'pageLoading';
+        loading.className = 'page-loading';
+        loading.innerHTML = '<div class="page-loading-spinner"></div>';
+        document.body.prepend(loading);
+    }
+
+    let finished = false;
+
+    function hideLoading() {
+        if (finished) return;
+        finished = true;
+        loading.classList.add('hide');
+        setTimeout(() => {
+            if (loading && loading.parentNode) loading.remove();
+        }, 350);
+    }
+
+    function getFirstImageSrc() {
+        // 首页轮播图：优先取第一个 slide 的内联 background-image
+        const firstSlide = document.querySelector('.mySwiper .swiper-slide');
+        if (firstSlide) {
+            const inlineBg = firstSlide.style.backgroundImage || getComputedStyle(firstSlide).backgroundImage;
+            const match = inlineBg.match(/url\(["']?([^"')]+)["']?\)/);
+            if (match && match[1]) return match[1];
+        }
+
+        // 广告 / 商业 / 活动 / 展厅页主图
+        const adMain = document.querySelector('.ad-main-image');
+        if (adMain) return adMain.getAttribute('src') || adMain.getAttribute('data-src');
+
+        // 案例详情主图
+        const detailMain = document.querySelector('.main-img');
+        if (detailMain) return detailMain.getAttribute('src');
+
+        // 案例列表第一张背景图
+        const caseImg = document.querySelector('#caseGrid .case-img');
+        if (caseImg) {
+            const bg = caseImg.style.backgroundImage || getComputedStyle(caseImg).backgroundImage;
+            const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+            if (match && match[1]) return match[1];
+        }
+
+        return null;
+    }
+
+    function checkReady() {
+        return new Promise(resolve => {
+            const navbar = document.querySelector('.main-navbar');
+            if (!navbar) return resolve(false);
+
+            const logo = navbar.querySelector('.logo-area img');
+            if (logo && !(logo.complete && logo.naturalWidth > 0)) {
+                // 正在加载或失败：加载完成再判断
+                return resolve(false);
+            }
+
+            const src = getFirstImageSrc();
+            if (!src) return resolve(true);
+
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+            img.src = src;
+            if (img.complete) resolve(true);
+        });
+    }
+
+    const start = Date.now();
+    const timer = setInterval(async () => {
+        const ready = await checkReady();
+        if (ready || Date.now() - start > 10000) {
+            clearInterval(timer);
+            hideLoading();
+        }
+    }, 120);
+})();

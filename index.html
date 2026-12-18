@@ -311,7 +311,7 @@
 
 			.mySwiper .swiper-button-next,
 			.mySwiper .swiper-button-prev {
-				color: #DDD16E;
+				color: #fafafa;
 				/* 切换轮播图图标颜色 */
 			}
 
@@ -324,7 +324,7 @@
 
 			/* 当前选中的小圆点 */
 			.mySwiper .swiper-pagination-bullet-active {
-				background: #DDD16E;
+				background: #C73B2B;
 				/* 选中时变成黄色 */
 				opacity: 1;
 			}
@@ -369,15 +369,15 @@
 			<div class="swiper-wrapper">
 				<div class="swiper-slide" style="background-image: url('images/lbt1.jpg');">
 					<div class="slide-caption">
-						<h2 style="color: #DDD16E;">专业展台设计搭建</h2>
-						<p style="color: #DDD16E;">从创意到落地，一站式服务</p><button class="btn-primary"
+						<h2 style="color: #DDD46C;">专业展台设计搭建</h2>
+						<p style="color: #DDD46C;">从创意到落地，一站式服务</p><button class="btn-primary"
 							onclick="location.href='contact.html'">联系我们</button>
 					</div>
 				</div>
 				<div class="swiper-slide" style="background-image: url('images/lbt2.jpg');">
 					<div class="slide-caption">
-						<h2 style="color: #DDD16E;">服务全国各大展会</h2>
-						<p style="color: #DDD16E;">全国范围，快速响应，品质保障</p><button class="btn-primary"
+						<h2 style="color: #ffffff;">服务全国各大展会</h2>
+						<p style="color: #ffffff;">全国范围，快速响应，品质保障</p><button class="btn-primary"
 							onclick="location.href='case.html'">查看案例</button>
 					</div>
 				</div>
@@ -538,76 +538,76 @@
 				images.forEach(img => observer.observe(img));
 			}
 			
-			(function () {
-			    const loading = document.getElementById('pageLoading');
+			// (function () {
+			//     const loading = document.getElementById('pageLoading');
 			
-			    function hideLoading() {
-			        if (!loading) return;
-			        loading.classList.add('hide');
-			        setTimeout(() => loading.remove(), 350);
-			    }
+			//     function hideLoading() {
+			//         if (!loading) return;
+			//         loading.classList.add('hide');
+			//         setTimeout(() => loading.remove(), 350);
+			//     }
 			
-			    let navReady = false;
-			        let logoReady = false;
-			        let firstSlideReady = false;
+			//     let navReady = false;
+			//         let logoReady = false;
+			//         let firstSlideReady = false;
 			    
-			        function tryHide() {
-			            if (navReady && logoReady && firstSlideReady) {
-			                hideLoading();
-			            }
-			        }
+			//         function tryHide() {
+			//             if (navReady && logoReady && firstSlideReady) {
+			//                 hideLoading();
+			//             }
+			//         }
 			    
-			        // 导航注入完成
-			        window.addEventListener('navReady', () => {
-			            navReady = true;
+			//         // 导航注入完成
+			//         window.addEventListener('navReady', () => {
+			//             navReady = true;
 			    
-			            const logo = document.querySelector('.main-navbar .logo-area img');
-			            if (logo) {
-			                if (logo.complete && logo.naturalWidth > 0) {
-			                    logoReady = true;
-			                } else {
-			                    logo.addEventListener('load', () => {
-			                        logoReady = true;
-			                        tryHide();
-			                    });
-			                    logo.addEventListener('error', () => {
-			                        logoReady = true; // 图片失败也放行，避免一直卡住
-			                        tryHide();
-			                    });
-			                }
-			            } else {
-			                logoReady = true;
-			            }
-			            tryHide();
-			        });
+			//             const logo = document.querySelector('.main-navbar .logo-area img');
+			//             if (logo) {
+			//                 if (logo.complete && logo.naturalWidth > 0) {
+			//                     logoReady = true;
+			//                 } else {
+			//                     logo.addEventListener('load', () => {
+			//                         logoReady = true;
+			//                         tryHide();
+			//                     });
+			//                     logo.addEventListener('error', () => {
+			//                         logoReady = true; // 图片失败也放行，避免一直卡住
+			//                         tryHide();
+			//                     });
+			//                 }
+			//             } else {
+			//                 logoReady = true;
+			//             }
+			//             tryHide();
+			//         });
 			    
-			        // 首屏第一张轮播图背景图加载
-			        const firstSlide = document.querySelector('.mySwiper .swiper-slide');
-			        if (firstSlide) {
-			            const bg = getComputedStyle(firstSlide).backgroundImage;
-			            const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+			//         // 首屏第一张轮播图背景图加载
+			//         const firstSlide = document.querySelector('.mySwiper .swiper-slide');
+			//         if (firstSlide) {
+			//             const bg = getComputedStyle(firstSlide).backgroundImage;
+			//             const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
 			    
-			            if (match && match[1]) {
-			                const img = new Image();
-			                img.onload = () => {
-			                    firstSlideReady = true;
-			                    tryHide();
-			                };
-			                img.onerror = () => {
-			                    firstSlideReady = true; // 失败也放行
-			                    tryHide();
-			                };
-			                img.src = match[1];
-			            } else {
-			                firstSlideReady = true;
-			            }
-			        } else {
-			            firstSlideReady = true;
-			        }
+			//             if (match && match[1]) {
+			//                 const img = new Image();
+			//                 img.onload = () => {
+			//                     firstSlideReady = true;
+			//                     tryHide();
+			//                 };
+			//                 img.onerror = () => {
+			//                     firstSlideReady = true; // 失败也放行
+			//                     tryHide();
+			//                 };
+			//                 img.src = match[1];
+			//             } else {
+			//                 firstSlideReady = true;
+			//             }
+			//         } else {
+			//             firstSlideReady = true;
+			//         }
 			    
-			        // 兜底：最多 5 秒强制显示，避免图片太慢一直白屏
-			        setTimeout(hideLoading, 10000);
-			    })();
+			//         // 兜底：最多 5 秒强制显示，避免图片太慢一直白屏
+			//         setTimeout(hideLoading, 10000);
+			//     })();
 
 			
 			// 轮播图初始化

@@ -377,7 +377,7 @@
 					size: "large",
 					built: false,
 					img: "images/case/case18-1.jpg",
-					title: "闽渔汇能 · 厦门渔博会",
+					title: "闽渔汇能 · 福州渔博会",
 					desc: "双层开放式门头，顶部红白条纹造型突出品牌；正面大字展示 “闽渔汇”，并清晰标注 “鲍鱼海参” 等主营品类，品牌与产品属性一眼可见。大面积产品图，展示直接，快速建立品类认知与品牌印象。"
 				},
 				{
@@ -388,6 +388,33 @@
 					img: "images/case/case19-1.jpg",
 					title: "精析 · 厦门工博会",
 					desc: "门头中央嵌入双层环形发光灯组，蓝白圆环层层递进，科技感突出；桁架结构轻盈通透，让整体空间不显压抑。蓝、白、绿三色统一，线条简洁，灯光均匀，突出科技、精密、专业的品牌形象。"
+				},
+				{
+					id: 20,
+					category: "yanjing",
+					size: "large",
+					built: false,
+					img: "images/case/case20-1.jpg",
+					title: "精析 · 厦门眼镜展",
+					desc: "黑黄配色潮流醒目，时尚感强。顶部黄色横梁搭配黑色主体突出品牌标识，识别度高。展台两侧搭配人物形象广告灯箱，强化时尚眼镜品牌气质；中部设置大型分层产品展柜，玻璃柜内整齐陈列眼镜样品；左右墙面搭配内嵌式黄色展架，形成多面产品展示区。"
+				},
+				{
+					id: 21,
+					category: "yuBoHui",
+					size: "medium",
+					built: false,
+					img: "images/case/case21-1.jpg",
+					title: "闽渔汇能 · 福州渔博会",
+					desc: "方正开放式展台，红色搭配金色线条与祥云纹样，配色大气喜庆。"
+				},
+				{
+					id: 22,
+					category: "tiBoHui",
+					size: "medium",
+					built: false,
+					img: "images/case/case22-1.jpg",
+					title: "新领域健身器材 · 晋江体博会",
+					desc: "桁架展台，简洁大气，蓝干净利落，线条简洁，空间开放，突出运动科技、健康产业和现代企业形象。"
 				},
 			];
 
@@ -416,7 +443,7 @@
 					const imageNumber = idx + 2;
 					galleryHtml += `
                 <div class="gallery-item" style="display: none;" data-src="${imgPath}">
-                    <img src="${imgPath}" alt="案例图片 ${imageNumber}" onerror="this.parentElement.style.display='none'" onload="this.parentElement.style.display='block'">
+                    <img src="${imgPath}" alt="案例图片 ${imageNumber}" onerror="this.parentElement.style.display='none'" onload="this.parentElement.style.display='block'; document.getElementById('noMoreImages').style.display='none';">
                 </div>
             `;
 				});
