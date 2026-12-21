@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Xin Image Design | Exhibition Stand Design & Build</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="../common.css">
+    <style>
+        /* 轮播图 */
+        .swiper {
+            width: 100%;
+            height: 500px;
+        }
+
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            z-index: 2;
+            max-width: 750px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .slide-caption h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .slide-caption p {
+            font-size: 1.2rem;
+        }
+
+        /* 通用标题 */
+        .section-title {
+            text-align: center;
+            margin: 64px 0 40px;
+        }
+
+        .section-title h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .section-title small {
+            color: #6c86a3;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* 卡片网格 */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid #eef2f8;
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .case-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .case-info {
+            padding: 20px;
+        }
+
+        .case-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .case-info p {
+            color: #5a6e85;
+            font-size: 0.8rem;
+        }
+
+        /* 选择我们的理由 */
+        .feature-section {
+            background: #f9fbfe;
+            padding: 60px 0;
+            margin: 40px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: #fff0ed;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: #c73b2b;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .swiper {
+                height: 350px;
+            }
+
+            .slide-caption h2 {
+                font-size: 1.8rem;
+            }
+
+            .slide-caption p {
+                font-size: 1rem;
+            }
+        }
+
+        .mySwiper .swiper-button-next,
+        .mySwiper .swiper-button-prev {
+            color: #fafafa;
+        }
+
+        .mySwiper .swiper-pagination-bullet {
+            background: #ffffff;
+            opacity: 0.5;
+        }
+
+        .mySwiper .swiper-pagination-bullet-active {
+            background: #C73B2B;
+            opacity: 1;
+        }
+
+        button,
+        .case-card,
+        .mega-link-item {
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #c73b2b;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="pageLoading" class="page-loading">
+        <div class="page-loading-spinner"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <!-- 轮播图 -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" style="background-image: url('../images/lbt1.jpg');">
+                <div class="slide-caption">
+                    <h2 style="color: #DDD46C;">Professional Exhibition Stand Design &amp; Build</h2>
+                    <p style="color: #DDD46C;">From creative concept to on-site delivery, one-stop service</p>
+                    <button class="btn-primary" onclick="location.href='contact-en.html'">Contact Us</button>
+                </div>
+            </div>
+            <div class="swiper-slide" style="background-image: url('../images/lbt2.jpg');">
+                <div class="slide-caption">
+                    <h2 style="color: #ffffff;">Serving Major Exhibitions Nationwide</h2>
+                    <p style="color: #ffffff;">Fast response, reliable quality across China</p>
+                    <button class="btn-primary" onclick="location.href='case-en.html'">View Cases</button>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <!-- 案例展示区域 -->
+    <div class="container" id="caseShow">
+        <div class="section-title">
+            <h3>Selected Projects</h3>
+            <small>Featured stands across industries and scales</small>
+        </div>
+        <div class="case-grid" id="caseGrid"></div>
+    </div>
+
+    <!-- 选择我们的理由 -->
+    <div class="feature-section">
+        <div class="container">
+            <div class="section-title">
+                <h3>Why Choose Us</h3>
+                <small>Professional team · Craftsmanship · End-to-end service</small>
+            </div>
+            <div class="features-grid">
+                <div>
+                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                    <h5>In-house Factory</h5>
+                    <p>Certified exhibition contractor</p>
+                </div>
+                <div>
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h5>100,000+㎡ Built</h5>
+                    <p>Trusted by clients nationwide</p>
+                </div>
+                <div>
+                    <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    <h5>10+ Designers</h5>
+                    <p>Creative-driven booth design</p>
+                </div>
+                <div>
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h5>One-stop Service</h5>
+                    <p>Design / Build / Logistics / Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        const cases = [{
+            id: 1,
+            img: "../images/case/case1-1.jpg",
+            title: "FUJIAN AGRICULTURE AND FORESTRY UNIVERSITY · Xiamen Cultural Fair",
+            desc: "Red culture meets campus identity, creating a coherent university image."
+        }, {
+            id: 2,
+            img: "../images/case/case2-1.jpg",
+            title: "YOU YUAN · Xiamen Buddhist Supplies Fair",
+            desc: "Wooden grille with backlight, white walls, and a circular doorway guide the eye inside."
+        }, {
+            id: 3,
+            img: "../images/case/case3-1.jpg",
+            title: "ZHI LAN · Shanghai Cultural Fair",
+            desc: "Warm white textured wall and natural wood columns, restrained and natural."
+        }, {
+            id: 5,
+            img: "../images/case/case5-1.jpg",
+            title: "HEQI · Xiamen Tea Fair",
+            desc: "Pure white base with brand-red accents, simple yet elegant."
+        }];
+
+        function renderCases() {
+            const grid = document.getElementById("caseGrid");
+            if (grid) grid.innerHTML = cases.map(c => `
+                <div class="case-card" onclick="location.href='case-detail-en.html?id=${c.id}'">
+                    <div class="case-img watermark" style="background-image: url('${c.img}');"></div>
+                    <div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
+                </div>
+            `).join('');
+        }
+
+        new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: {
+                delay: 8000
+            },
+            pagination: {
+                el: '.swiper-pagination'
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            }
+        });
+
+        renderCases();
+    </script>
+
+    <script src="../common.js"></script>
+    <script src="../load-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+	<title>Exhibition Cases | XIN IMAGE DESIGN</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<link rel="stylesheet" href="../common.css">
+	<style>
+		.page-title {
+			text-align: center;
+			margin: 60px 0 40px;
+		}
+
+		.page-title h1 {
+			font-size: 2.5rem;
+			font-weight: 800;
+			color: #1e4a6e;
+		}
+
+		.page-title p {
+			color: #6c86a3;
+			margin-top: 12px;
+		}
+
+		.filter-group {
+			margin-bottom: 20px;
+			text-align: center;
+		}
+
+		.filter-tabs {
+			display: inline-flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+		}
+
+		.filter-tab {
+			padding: 6px 20px;
+			background: white;
+			border-radius: 40px;
+			cursor: pointer;
+			font-weight: 500;
+			font-size: 0.85rem;
+			border: 1px solid #eef2f8;
+			transition: 0.2s;
+		}
+
+		.filter-tab.active {
+			background: #c73b2b;
+			color: white;
+			border-color: #c73b2b;
+		}
+
+		.filter-tab:hover {
+			background: #c73b2b;
+			color: white;
+		}
+
+		.case-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+			gap: 32px;
+			margin: 40px 0;
+		}
+
+		.case-card {
+			background: white;
+			border-radius: 24px;
+			overflow: hidden;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+			cursor: pointer;
+			border: 1px solid #eef2f8;
+			transition: 0.3s;
+		}
+
+		.case-card:hover {
+			transform: translateY(-6px);
+		}
+
+		.case-img {
+			height: 220px;
+			background-size: cover;
+			background-position: center;
+		}
+
+		.case-info {
+			padding: 20px;
+		}
+
+		.case-info h4 {
+			font-size: 1.1rem;
+			margin-bottom: 6px;
+		}
+
+		.case-info p {
+			color: #5a6e85;
+			font-size: 0.8rem;
+			margin-bottom: 8px;
+		}
+
+		.case-badge {
+			display: inline-block;
+			background: #f0f4f9;
+			padding: 4px 8px;
+			border-radius: 20px;
+			font-size: 0.7rem;
+			margin-right: 6px;
+		}
+
+		.built-badge {
+			background: #c73b2b;
+			color: white;
+		}
+
+		@media (max-width: 900px) {
+			.page-title h1 {
+				font-size: 1.8rem;
+			}
+		}
+	</style>
+</head>
+<script src="../load-nav.js"></script>
+<body>
+	<div id="navbar-placeholder"></div>
+
+	<div class="container">
+		<div class="page-title">
+			<h1>Exhibition Cases</h1>
+			<p>Selected exhibition stand projects across industries and scales</p>
+		</div>
+
+		<div class="filter-group">
+			<div class="filter-tabs" id="categoryTabs">
+				<div class="filter-tab" data-category="all">All Industries</div>
+				<div class="filter-tab" data-category="foju">Buddhist Supplies Fair</div>
+				<div class="filter-tab" data-category="shicai">Stone Fair</div>
+				<div class="filter-tab" data-category="yaoji">Pharma Machinery Fair</div>
+				<div class="filter-tab" data-category="yanjing">Eyewear Fair</div>
+				<div class="filter-tab" data-category="food">Food Fair</div>
+				<div class="filter-tab" data-category="gongBoHui">Industrial Fair</div>
+				<div class="filter-tab" data-category="yuBoHui">Fisheries Expo</div>
+				<div class="filter-tab" data-category="wenBoHui">Cultural Fair</div>
+				<div class="filter-tab" data-category="chaBoHui">Tea Fair</div>
+				<div class="filter-tab" data-category="tiBoHui">Sports Fair</div>
+			</div>
+		</div>
+
+		<div class="case-grid" id="caseGrid"></div>
+	</div>
+
+	<div id="footer-placeholder"></div>
+
+	<script src="../common.js"></script>
+	<script>
+		const allCases = [
+			{
+				id: 1,
+				category: "wenBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case1-1.jpg",
+				title: "FU JIAN AGRICULTURE AND FORESTRY UNIVERSITY · Xiamen Cultural Fair",
+				desc: "Red culture and campus landmarks are integrated into the stand, creating a coherent university image."
+			},
+			{
+				id: 2,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case2-1.jpg",
+				title: "YOU YUAN · Xiamen Buddhist Supplies Fair",
+				desc: "Wooden grille with backlighting, white walls, and a circular doorway create a quiet, refined exhibition space."
+			},
+			{
+				id: 3,
+				category: "wenBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case3-1.jpg",
+				title: "ZHI LAN · Shanghai Cultural Fair",
+				desc: "Warm white textured walls and natural wood columns deliver a restrained, natural aesthetic."
+			},
+			{
+				id: 4,
+				category: "shicai",
+				size: "medium",
+				built: false,
+				img: "../images/case/case4-1.jpg",
+				title: "JINSHAN STONE TOOLS · Xiamen Stone Fair",
+				desc: "Red, black, and white angled surfaces create a strong industrial look for a stone tools brand."
+			},
+			{
+				id: 5,
+				category: "chaBoHui",
+				size: "small",
+				built: false,
+				img: "../images/case/case5-1.jpg",
+				title: "HEQI · Xiamen Tea Fair",
+				desc: "A pure white base with brand-red accents, simple yet elegant."
+			},
+			{
+				id: 6,
+				category: "foju",
+				size: "small",
+				built: false,
+				img: "../images/case/case6-1.jpg",
+				title: "THE ORIGIN OF AQUILARIA · Xiamen Buddhist Supplies Fair",
+				desc: "Chinese eaves establish an Eastern atmosphere for an agarwood supply chain brand."
+			},
+			{
+				id: 7,
+				category: "foju",
+				size: "small",
+				built: false,
+				img: "../images/case/case7-1.jpg",
+				title: "FU GUI INCENSE · Xiamen Buddhist Supplies Fair",
+				desc: "Black fascia with gilded calligraphy and corner fretwork frames a refined Chinese identity."
+			},
+			{
+				id: 8,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case8-1.jpg",
+				title: "QIU SHENG BUDDHIST SUPPLIES · Xiamen Buddhist Supplies Fair",
+				desc: "A formal, symmetrical stand in a traditional Chinese style, suited to Buddhist supplies."
+			},
+			{
+				id: 9,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case9-1.jpg",
+				title: "JINZHOU HUAXIN · Xiamen Pharma Machinery Fair",
+				desc: "Industrial machinery booth with clean, robust forms, open circulation, and red-white contrast."
+			},
+			{
+				id: 10,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case10-1.jpg",
+				title: "YUXIANG CRAFTS · Xiamen Buddhist Supplies Fair",
+				desc: "A double-opening corner stand in cyan-blue with gold accents and Chinese-style window details."
+			},
+			{
+				id: 11,
+				category: "chaBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case11-1.jpg",
+				title: "ZHUOYU · Xiamen Tea Fair",
+				desc: "Bright grass green paired with black wooden grilles creates a fresh, modern tea-space identity."
+			},
+			{
+				id: 12,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case12-1.jpg",
+				title: "Fuyang Kanghua · Xiamen Pharma Machinery Fair",
+				desc: "Tech-industrial style with a truss roof and white-green palette, expressing reliability and precision."
+			},
+			{
+				id: 13,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case13-1.jpg",
+				title: "Synvol · Xiamen Pharma Machinery Fair",
+				desc: "Truss fascia and double-ring illuminated structures create an open, modern presentation."
+			},
+			{
+				id: 14,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case14-1.jpg",
+				title: "Sichuan Xinsui · Xiamen Pharma Machinery Fair",
+				desc: "Curved fascia with classic red-and-white colors, simple and dignified."
+			},
+			{
+				id: 15,
+				category: "shicai",
+				size: "small",
+				built: false,
+				img: "../images/case/case15-1.jpg",
+				title: "KYNKO · Xiamen Stone Fair",
+				desc: "Dark grey paired with brand orange and white, with illuminated display shelving and video screens."
+			},
+			{
+				id: 16,
+				category: "foju",
+				size: "small",
+				built: false,
+				img: "../images/case/case16-1.jpg",
+				title: "CAI SONG YAN · Xiamen Buddhist Supplies Fair",
+				desc: "New Chinese red-gold palette with traditional motifs, highlighting original craftsmanship."
+			},
+			{
+				id: 17,
+				category: "gongBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case17-1.jpg",
+				title: "HONG TAI INTELLIGENT · Xiamen Industrial Fair",
+				desc: "Truss structure with illuminated rings, black-white-red palette, and a strong smart-manufacturing image."
+			},
+			{
+				id: 18,
+				category: "yuBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case18-1.jpg",
+				title: "MIN YU HUI NENG · Fuzhou Fisheries Expo",
+				desc: "Double-layer open fascia with red-white stripes and clear category signage."
+			},
+			{
+				id: 19,
+				category: "gongBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case19-1.jpg",
+				title: "JING XI · Xiamen Industrial Fair",
+				desc: "Blue-white-green palette with double-ring illuminated fascia, expressing precision and professionalism."
+			},
+			{
+				id: 20,
+				category: "yanjing",
+				size: "large",
+				built: false,
+				img: "../images/case/case20-1.jpg",
+				title: "MOHK · Xiamen Eyewear Fair",
+				desc: "Black-yellow fashion palette with branded lightboxes and layered eyewear displays."
+			},
+			{
+				id: 21,
+				category: "yuBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case21-1.jpg",
+				title: "MIN YU HUI NENG · Fuzhou Fisheries Expo",
+				desc: "Square open stand with red and gold colors and auspicious cloud motifs."
+			},
+			{
+				id: 22,
+				category: "tiBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case22-1.jpg",
+				title: "NEWFIELD · Jinjiang Sports Fair",
+				desc: "Truss stand with a clean blue palette, open layout, and a sporty technology image."
+			}
+		];
+
+		let currentCategory = "all";
+
+		function renderCases() {
+			let filtered = allCases;
+			if (currentCategory !== "all") {
+				filtered = filtered.filter(c => c.category === currentCategory);
+			}
+
+			const grid = document.getElementById("caseGrid");
+			if (grid) {
+				grid.innerHTML = filtered.map(c => `
+					<div class="case-card" onclick="location.href='case-detail-en.html?id=${c.id}'">
+						<div class="case-img" style="background-image: url('${c.img}');"></div>
+						<div class="case-info">
+							<h4>${c.title}</h4>
+							<p>${c.desc}</p>
+						</div>
+					</div>
+				`).join('');
+			}
+		}
+
+		function setActiveCategory(category) {
+			currentCategory = category;
+			document.querySelectorAll('#categoryTabs .filter-tab').forEach(tab => {
+				if (tab.getAttribute('data-category') === category) tab.classList.add('active');
+				else tab.classList.remove('active');
+			});
+			renderCases();
+			updateURL();
+		}
+
+		function updateURL() {
+			const params = new URLSearchParams();
+			if (currentCategory !== 'all') params.set('category', currentCategory);
+			const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+			window.history.pushState({}, '', newUrl);
+		}
+
+		function initFromURL() {
+			const params = new URLSearchParams(window.location.search);
+			const categoryParam = params.get('category');
+			const allowed = ['foju', 'shicai', 'yaoji', 'yanjing', 'food', 'gongBoHui', 'yuBoHui', 'wenBoHui', 'chaBoHui', 'tiBoHui'];
+			if (categoryParam && allowed.includes(categoryParam)) {
+				setActiveCategory(categoryParam);
+			} else {
+				setActiveCategory('all');
+			}
+		}
+
+		function bindEvents() {
+			document.querySelectorAll('#categoryTabs .filter-tab').forEach(tab => {
+				tab.addEventListener('click', () => setActiveCategory(tab.getAttribute('data-category')));
+			});
+		}
+
+		bindEvents();
+		initFromURL();
+	</script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+	<title>Case Detail | XIN IMAGE DESIGN</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<link rel="stylesheet" href="../common.css">
+	<style>
+		.detail-container {
+			max-width: 1200px;
+			margin: 60px auto;
+			padding: 0 20px;
+		}
+
+		.detail-title {
+			font-size: 2rem;
+			font-weight: 700;
+			color: #1e4a6e;
+			margin-bottom: 20px;
+			text-align: center;
+		}
+
+		.detail-sub {
+			text-align: center;
+			color: #6c86a3;
+			margin-bottom: 30px;
+			line-height: 1.7;
+		}
+
+		.main-img {
+			width: 100%;
+			max-height: 500px;
+			object-fit: cover;
+			border-radius: 20px;
+			margin-bottom: 30px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+			cursor: pointer;
+		}
+
+		.detail-desc {
+			font-size: 1rem;
+			line-height: 1.6;
+			color: #4a627a;
+			margin-bottom: 30px;
+		}
+
+		.detail-info {
+			background: #f8fafc;
+			padding: 20px;
+			border-radius: 16px;
+			margin-bottom: 30px;
+		}
+
+		.gallery {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+			gap: 20px;
+			margin: 30px 0;
+		}
+
+		.gallery img {
+			width: 100%;
+			height: 180px;
+			object-fit: cover;
+			border-radius: 12px;
+			cursor: pointer;
+			transition: 0.3s;
+			border: 1px solid #eef2f8;
+		}
+
+		.gallery img:hover {
+			transform: scale(1.02);
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+		}
+
+		.back-link {
+			display: inline-block;
+			margin-top: 20px;
+			color: #c73b2b;
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.back-link:hover {
+			text-decoration: underline;
+		}
+
+		.loading {
+			text-align: center;
+			padding: 50px;
+			font-size: 1.2rem;
+			color: #6c86a3;
+		}
+
+		.btn-primary {
+			background: #c73b2b;
+			color: white;
+			padding: 12px 28px;
+			border-radius: 40px;
+			font-weight: 600;
+			display: inline-block;
+			margin-top: 20px;
+			border: none;
+			cursor: pointer;
+			text-decoration: none;
+		}
+
+		/* Lightbox */
+		.lightbox {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.9);
+			z-index: 1000;
+			justify-content: center;
+			align-items: center;
+			flex-direction: column;
+		}
+
+		.lightbox.active {
+			display: flex;
+		}
+
+		.lightbox-img {
+			max-width: 90%;
+			max-height: 80%;
+			object-fit: contain;
+			border-radius: 8px;
+			box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+		}
+
+		.lightbox-close {
+			position: absolute;
+			top: 20px;
+			right: 30px;
+			font-size: 2rem;
+			color: white;
+			cursor: pointer;
+			background: none;
+			border: none;
+			z-index: 1001;
+		}
+
+		.lightbox-prev,
+		.lightbox-next {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			font-size: 2rem;
+			color: white;
+			background: rgba(0, 0, 0, 0.5);
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: 0.2s;
+		}
+
+		.lightbox-prev:hover,
+		.lightbox-next:hover {
+			background: rgba(0, 0, 0, 0.8);
+		}
+
+		.lightbox-prev {
+			left: 20px;
+		}
+
+		.lightbox-next {
+			right: 20px;
+		}
+
+		@media (max-width: 768px) {
+			.lightbox-prev,
+			.lightbox-next {
+				width: 40px;
+				height: 40px;
+				font-size: 1.5rem;
+			}
+		}
+
+		.no-more-images {
+			grid-column: 1 / -1;
+			text-align: center;
+			color: #9aa9b8;
+			font-size: 0.9rem;
+			padding: 20px 0;
+		}
+	</style>
+</head>
+<script src="../load-nav.js"></script>
+<body>
+	<div id="navbar-placeholder"></div>
+
+	<div class="container detail-container" id="detailContent">
+		<div class="loading">Loading...</div>
+	</div>
+
+	<div id="lightbox" class="lightbox">
+		<button class="lightbox-close"><i class="fas fa-times"></i></button>
+		<button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+		<img class="lightbox-img" alt="Enlarged image">
+		<button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+	</div>
+
+	<div id="footer-placeholder"></div>
+
+	<script src="../common.js"></script>
+	<script>
+		const allCases = [
+			{
+				id: 1,
+				category: "wenBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case1-1.jpg",
+				title: "FU JIAN AGRICULTURE AND FORESTRY UNIVERSITY · Xiamen Cultural Fair",
+				desc: "The stand integrates Long March red-culture elements with landmarks of Fujian Agriculture and Forestry University, moving beyond static display boards. Through red drapery, visitors can view the university's signature buildings and campus character; layered mountain forms evoke the red landscape of Fujian. The design follows the theme “Red Spirit, Educating at the University,” expressing the university's roots in Fujian's red culture and its mission in agriculture and forestry."
+			},
+			{
+				id: 2,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case2-1.jpg",
+				title: "YOU YUAN · Xiamen Buddhist Supplies Fair",
+				desc: "Backlit wooden grilles, white walls, a circular doorway, and pine-and-stone elements create a quiet place for worship."
+			},
+			{
+				id: 3,
+				category: "chaBoHui",
+				size: "small",
+				built: true,
+				img: "../images/case/case3-1.jpg",
+				title: "ZHI LAN · Shanghai Cultural Fair",
+				desc: "A fragrance and essential-oil booth with a front opening and enclosed back wall. Warm white textured walls and natural wood columns create a quiet, natural tone. The left fascia carries the brand name, while the right carries the calligraphy “Fragrance Never Betrays” with two lines of small text. A circular wood panel with warm light strips forms a moon-window motif at the center of the back wall; botanical line drawings on both sides echo plant-based ingredients. Two display counters at different heights leave a central walkway. The palette is limited to warm white, natural wood, and black."
+			},
+			{
+				id: 4,
+				category: "shicai",
+				size: "small",
+				built: false,
+				img: "../images/case/case4-1.jpg",
+				title: "JINSHAN STONE TOOLS · Xiamen Stone Fair",
+				desc: "Red, black, and white angled surfaces create an industrial feel. Samples are mounted on the main wall, with five product categories on the side wall. Negotiation tables and chairs sit in the middle, with reception and sample counters at the front and back. Greenery softens the hard colors, and track spotlights highlight products. The layout follows a front-display, back-negotiation flow along both side walls."
+			},
+			{
+				id: 5,
+				category: "chaBoHui",
+				size: "small",
+				built: true,
+				img: "../images/case/case5-1.jpg",
+				title: "HEQI · Xiamen Tea Fair",
+				desc: "A pure white base with brand-red accents and a highly recognizable brand mark, simple yet refined."
+			},
+			{
+				id: 6,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case6-1.jpg",
+				title: "THE ORIGIN OF AQUILARIA · Xiamen Buddhist Supplies Fair",
+				desc: "Chinese eaves set an Eastern tone, with the brand name across the full-length fascia. A row of wooden grid cabinets on the back wall displays bracelets, essential oils, incense, and tea under warm lighting. A central column divides left and right, while white counters at the front handle negotiation and samples. Arched openings and circular windows are set into the side walls. Warm white walls, natural wood frames, and warm yellow cabinet lighting create a quiet, warm atmosphere suited to agarwood."
+			},
+			{
+				id: 7,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case7-1.jpg",
+				title: "FU GUI INCENSE · Xiamen Buddhist Supplies Fair",
+				desc: "A black-and-gold Chinese-style booth for an incense brand. The full-length black fascia carries large gilded calligraphy for the brand name, framed by fretwork corners. Black, gold, and white create a weighty, high-end look that matches the calm character of agarwood."
+			},
+			{
+				id: 8,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case8-1.jpg",
+				title: "QIU SHENG BUDDHIST SUPPLIES · Xiamen Buddhist Supplies Fair",
+				desc: "A formal, square standard booth in a dignified Chinese style, suited to Buddhist supplies, with red as the main color to highlight traditional culture."
+			},
+			{
+				id: 9,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case9-1.jpg",
+				title: "JINZHOU HUAXIN · Xiamen Pharma Machinery Fair",
+				desc: "An industrial-style machinery booth with clean, robust forms suited to equipment manufacturing. The open layout allows smooth circulation. Red-and-white contrast is eye-catching and professional, emphasizing company strength and equipment display. Raised platforms on both sides hold packaging machinery for easy inspection."
+			},
+			{
+				id: 10,
+				category: "foju",
+				size: "medium",
+				built: false,
+				img: "../images/case/case10-1.jpg",
+				title: "YUXIANG CRAFTS · Xiamen Buddhist Supplies Fair",
+				desc: "A cyan-blue palette with gold decorative lines and white illuminated edging, featuring crabapple-window and curved forms. Refined Chinese style with illuminated outlines for a bright visual effect."
+			},
+			{
+				id: 11,
+				category: "chaBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case11-1.jpg",
+				title: "ZHUOYU · Xiamen Tea Fair",
+				desc: "Bright grass green paired with black wooden grilles and white brand marks creates strong visual impact, clean and simple, combining modern minimalism with Eastern tea-room elegance."
+			},
+			{
+				id: 12,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case12-1.jpg",
+				title: "Fuyang Kanghua · Xiamen Pharma Machinery Fair",
+				desc: "A simple, tech-industrial style with a truss roof and crisp illuminated outlines. White and brand green express the rigorous, reliable character of pharmaceutical machinery."
+			},
+			{
+				id: 13,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case13-1.jpg",
+				title: "Synvol · Xiamen Pharma Machinery Fair",
+				desc: "A truss fascia with double-ring illuminated light circles inside, an open transparent layout, concentrated brand information, a modern feel, and strong lighting atmosphere."
+			},
+			{
+				id: 14,
+				category: "yaoji",
+				size: "medium",
+				built: false,
+				img: "../images/case/case14-1.jpg",
+				title: "Sichuan Xinsui · Xiamen Pharma Machinery Fair",
+				desc: "A curved fascia displays the company name with high recognizability. Classic red-and-white colors are simple and dignified, fitting pharmaceutical machinery manufacturers."
+			},
+			{
+				id: 15,
+				category: "shicai",
+				size: "small",
+				built: false,
+				img: "../images/case/case15-1.jpg",
+				title: "KYNKO · Xiamen Stone Fair",
+				desc: "Dark grey with brand orange and white creates strong contrast and a bold, recognizable look. Illuminated display shelves are inset into the wall for tool samples. A large screen on the right shows product images, and a stand-alone vertical screen on the left plays operation videos. Storage cabinets below keep goods organized."
+			},
+			{
+				id: 16,
+				category: "foju",
+				size: "small",
+				built: false,
+				img: "../images/case/case16-1.jpg",
+				title: "CAI SONG YAN · Xiamen Buddhist Supplies Fair",
+				desc: "A festive red-and-gold palette with Chinese-style motifs suits cultural collectibles and Chinese-style jewelry, highlighting factory supply-chain and original craftsmanship strengths."
+			},
+			{
+				id: 17,
+				category: "gongBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case17-1.jpg",
+				title: "HONG TAI INTELLIGENT · Xiamen Industrial Fair",
+				desc: "A truss structure with illuminated ring forms and brand logos hung on both sides creates a bold, eye-catching presence. Black, white, and brand red keep lines clean. Layered ring lighting on top adds technology and a strong digital atmosphere, fitting intelligent manufacturing and industrial automation."
+			},
+			{
+				id: 18,
+				category: "yuBoHui",
+				size: "large",
+				built: false,
+				img: "../images/case/case18-1.jpg",
+				title: "MIN YU HUI NENG · Fuzhou Fisheries Expo",
+				desc: "A two-level open fascia with red-and-white stripes highlights the brand. Large front lettering shows “MIN YU HUI” with clear categories such as abalone and sea cucumber. Large product images communicate the category and brand quickly."
+			},
+			{
+				id: 19,
+				category: "gongBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case19-1.jpg",
+				title: "JING XI · Xiamen Industrial Fair",
+				desc: "Double-ring illuminated lighting is embedded at the center of the fascia, with blue-and-white rings creating depth and a strong tech feel. The truss structure is light and transparent, avoiding a heavy space. Blue, white, and green are unified, with clean lines and even lighting to express precision and professionalism."
+			},
+			{
+				id: 20,
+				category: "yanjing",
+				size: "large",
+				built: false,
+				img: "../images/case/case20-1.jpg",
+				title: "MOHK · Xiamen Eyewear Fair",
+				desc: "A black-and-yellow palette is bold and fashionable. A yellow top beam over a black body highlights the brand mark. Character advertising lightboxes on both sides strengthen the fashion eyewear identity; a large layered product cabinet in the center displays eyewear samples; inset yellow shelves on both walls create multi-sided product display."
+			},
+			{
+				id: 21,
+				category: "yuBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case21-1.jpg",
+				title: "MIN YU HUI NENG · Fuzhou Fisheries Expo",
+				desc: "A square open booth with red and gold lines and auspicious cloud motifs, festive and dignified."
+			},
+			{
+				id: 22,
+				category: "tiBoHui",
+				size: "medium",
+				built: false,
+				img: "../images/case/case22-1.jpg",
+				title: "NEWFIELD · Jinjiang Sports Fair",
+				desc: "A truss booth with clean, bold lines and an open layout. The blue palette highlights sports technology, health industry, and a modern corporate image."
+			}
+		];
+
+		const urlParams = new URLSearchParams(window.location.search);
+		const caseId = parseInt(urlParams.get('id'));
+		const caseData = allCases.find(c => c.id === caseId);
+
+		if (!caseData) {
+			document.getElementById('detailContent').innerHTML = '<div class="loading">Case not found. Please return to the list page.</div>';
+		} else {
+			const basePath = '../images/case/';
+			const mainImgPath = `${basePath}case${caseId}-1.jpg`;
+			const galleryImages = [];
+			for (let i = 2; i <= 8; i++) {
+				galleryImages.push(`${basePath}case${caseId}-${i}.jpg`);
+			}
+
+			const builtBadge = caseData.built
+				? '<span class="case-badge built-badge" style="color:white; margin-left:10px;">  </span>'
+				: '';
+
+			let galleryHtml = `
+				<div class="no-more-images" id="noMoreImages">No more images</div>
+			`;
+			galleryImages.forEach((imgPath, idx) => {
+				const imageNumber = idx + 2;
+				galleryHtml += `
+					<div class="gallery-item" style="display: none;" data-src="${imgPath}">
+						<img src="${imgPath}" alt="Case image ${imageNumber}"
+							onerror="this.parentElement.style.display='none'"
+							onload="this.parentElement.style.display='block'; document.getElementById('noMoreImages').style.display='none';">
+					</div>
+				`;
+			});
+
+			const detailHtml = `
+				<div class="detail-title">${caseData.title}${builtBadge}</div>
+				<div class="detail-sub">${caseData.desc}</div>
+				<img class="main-img" src="${mainImgPath}" alt="${caseData.title}"
+					onerror="this.src='https://picsum.photos/id/20/800/400'; this.onerror=null;">
+				<div class="detail-desc">
+					<strong>Detailed Images:</strong><br>
+				</div>
+				<div class="gallery" id="galleryContainer">
+					${galleryHtml}
+					<!-- For more information, please contact us. -->
+				</div>
+				<button class="btn-primary" onclick="location.href='contact-en.html'">Contact Us</button>
+				<div><a href="case-en.html" class="back-link">← Back to Case List</a></div>
+			`;
+
+			document.getElementById('detailContent').innerHTML = detailHtml;
+
+			function initLightbox() {
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = lightbox.querySelector('.lightbox-img');
+				const closeBtn = lightbox.querySelector('.lightbox-close');
+				const prevBtn = lightbox.querySelector('.lightbox-prev');
+				const nextBtn = lightbox.querySelector('.lightbox-next');
+
+				function getAllImageUrls() {
+					const urls = [];
+					const main = document.querySelector('.main-img');
+					if (main && main.src) {
+						urls.push(main.src);
+					}
+					document.querySelectorAll('.gallery img').forEach(img => {
+						if (img.src && img.parentElement.style.display !== 'none') {
+							urls.push(img.src);
+						}
+					});
+					return urls;
+				}
+
+				let currentIndex = 0;
+				let imageList = [];
+
+				function openLightbox(index) {
+					imageList = getAllImageUrls();
+					if (imageList.length === 0) return;
+					currentIndex = Math.min(Math.max(index, 0), imageList.length - 1);
+					lightboxImg.src = imageList[currentIndex];
+					lightbox.classList.add('active');
+					document.body.style.overflow = 'hidden';
+				}
+
+				function closeLightbox() {
+					lightbox.classList.remove('active');
+					document.body.style.overflow = '';
+				}
+
+				function nextImage() {
+					if (imageList.length === 0) return;
+					currentIndex = (currentIndex + 1) % imageList.length;
+					lightboxImg.src = imageList[currentIndex];
+				}
+
+				function prevImage() {
+					if (imageList.length === 0) return;
+					currentIndex = (currentIndex - 1 + imageList.length) % imageList.length;
+					lightboxImg.src = imageList[currentIndex];
+				}
+
+				document.getElementById('detailContent').addEventListener('click', (e) => {
+					const target = e.target;
+					if (target.tagName === 'IMG') {
+						if (target.classList.contains('main-img') || target.closest('.gallery')) {
+							e.preventDefault();
+							const allImgs = Array.from(document.querySelectorAll('.main-img, .gallery img'))
+								.filter(img => img.parentElement.style.display !== 'none');
+							const idx = allImgs.findIndex(img => img === target);
+							if (idx !== -1) openLightbox(idx);
+						}
+					}
+				});
+
+				closeBtn.addEventListener('click', closeLightbox);
+				nextBtn.addEventListener('click', nextImage);
+				prevBtn.addEventListener('click', prevImage);
+				lightbox.addEventListener('click', (e) => {
+					if (e.target === lightbox) closeLightbox();
+				});
+				document.addEventListener('keydown', (e) => {
+					if (!lightbox.classList.contains('active')) return;
+					if (e.key === 'Escape') closeLightbox();
+					if (e.key === 'ArrowRight') nextImage();
+					if (e.key === 'ArrowLeft') prevImage();
+				});
+			}
+
+			setTimeout(initLightbox, 100);
+		}
+	</script>
+</body>
+</html>
