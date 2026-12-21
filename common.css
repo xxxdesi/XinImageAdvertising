@@ -8,6 +8,43 @@
 	/* 关键：左右内边距保证内容不贴边 */
 }
 
+/* 顶部语言切换条：不固定、右对齐、小字 */
+.lang-bar {
+    background: #ffffff;
+    border-bottom: 1px solid #eef2f8;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.lang-bar-inner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.lang-link {
+    color: #000000;
+    text-decoration: none;
+    padding: 2px 4px;
+    transition: color 0.2s;
+}
+
+.lang-link:hover {
+    color: #1D7EAB;
+}
+
+.lang-link.active {
+    color: #1D7EAB;
+    font-weight: 600;
+}
+
+.lang-sep {
+    color: #cbd5e1;
+}
+
 /* 主导航栏样式 */
 .main-navbar {
 	background: #ffffff;

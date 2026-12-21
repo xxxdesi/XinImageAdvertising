@@ -438,28 +438,6 @@
 			</div>
 		</div>
 
-		<!-- 客户好评（保持不变） -->
-		<!-- <div class="testimonial-slider">
-    <div class="container">
-        <div class="section-title"><h3>客户好评</h3><small>来自合作伙伴的真实反馈</small></div>
-        <div class="swiper testimonialSwiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide"><div class="testimonial-card"><p>“团队非常专业，展台效果超出预期，展会现场人流爆棚！”</p><div class="client-name">—— 华为技术有限公司</div></div></div>
-                <div class="swiper-slide"><div class="testimonial-card"><p>“从设计到搭建只用了20天，品质无可挑剔，下次展会继续合作。”</p><div class="client-name">—— 宁德时代新能源</div></div></div>
-                <div class="swiper-slide"><div class="testimonial-card"><p>“设计理念新颖，施工细节到位，助我们拿下大客户订单。”</p><div class="client-name">—— 迈瑞医疗</div></div></div>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-    </div>
-</div> -->
-
-		<!-- 展会资讯列表 (全国各地展会) -->
-		<!-- <div class="container">
-			<div class="section-title">
-				<h3>近期展会信息</h3><small>全国重点展会排期，抢先预订展位</small>
-			</div>
-			<div class="expo-news-grid" id="expoNewsGrid"></div>
-		</div> -->
 
 		<!-- 页脚 -->
 		<div id="footer-placeholder"></div>
@@ -614,7 +592,7 @@
 			new Swiper('.mySwiper', {
 				loop: true,
 				autoplay: {
-					delay: 4000
+					delay: 8000
 				},
 				pagination: {
 					el: '.swiper-pagination'
@@ -626,10 +604,6 @@
 			});
 
 			renderCases();
-			renderHallCases();
-			renderWhq();
-			renderExpoNews();
-			initLightbox();
 			// 移动端菜单初始化已在 common.js 中完成，无需重复调用
 		</script>
 		<script src="common.js"></script>
