@@ -361,7 +361,7 @@
 				},
 				{
 					id: 21,
-					category: "yuBoHui",
+					categories: ["yuBoHui", "food"],
 					size: "medium",
 					built: false,
 					img: "images/case/case21-1.jpg",
@@ -385,8 +385,15 @@
 
 			function renderCases() {
 				let filtered = allCases;
+				// if (currentCategory !== "all") {
+				// 	filtered = filtered.filter(c => c.category === currentCategory);
+				// }
 				if (currentCategory !== "all") {
-					filtered = filtered.filter(c => c.category === currentCategory);
+					filtered = filtered.filter(c =>
+						Array.isArray(c.categories)
+							? c.categories.includes(currentCategory)
+							: c.category === currentCategory
+					);
 				}
 				if (currentSize !== "all") {
 					filtered = filtered.filter(c => c.size === currentSize);
