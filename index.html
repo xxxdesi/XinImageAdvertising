@@ -81,7 +81,7 @@
 			}
 
 			.case-img {
-				height: 220px;
+				height: 180px;
 				background-size: cover;
 				background-position: center;
 			}
@@ -98,6 +98,81 @@
 			.case-info p {
 				color: #5a6e85;
 				font-size: 0.8rem;
+			}
+			
+			/* 滚动案例卡片样式 */
+			.case-marquee {
+			    overflow: hidden;
+			        width: 100vw;
+			        margin-left: calc(50% - 50vw);
+			        margin-right: calc(50% - 50vw);
+			        padding: 10px 0 20px;
+			        box-sizing: border-box;
+			}
+			
+			.case-track {
+			    display: flex;
+			    gap: 32px;
+			    width: max-content;
+			    animation: caseMarquee 120s linear infinite;
+			}
+			
+			.case-track:hover {
+			    animation-play-state: paused;
+			}
+			
+			.case-track .case-card {
+			    flex: 0 0 420px;
+			    width: 420px;
+			    margin: 0;
+			}
+			.case-track .case-info {
+			    padding: 0px 16px 28px;
+			}
+			
+			.case-track .case-info h4 {
+			    font-size: 1.2rem;
+			    line-height: 1.35;
+			    margin-bottom: 8px;
+			}
+			
+			.case-track .case-info p {
+			    font-size: 0.78rem;
+			    line-height: 1.45;
+			    margin: 0;
+			    display: -webkit-box;
+			    -webkit-line-clamp: 2;
+			    -webkit-box-orient: vertical;
+			    overflow: hidden;
+			}
+			.case-track .case-img {
+			    height: 260px;
+			}
+			@keyframes caseMarquee {
+			    0% {
+			        transform: translateX(0);
+			    }
+			    100% {
+			        transform: translateX(-50%);
+			    }
+			}
+			
+			@media (max-width: 900px) {
+			    .case-track {
+			        gap: 20px;
+			        animation-duration: 100s;
+			    }
+			
+			    .case-track .case-card {
+			        flex: 0 0 320px;
+			        width: 280px;
+			    }
+				.case-track .case-img {
+				    height: 200px;
+				}
+				.case-track .case-info {
+				    padding: 0px 14px 18px;
+				}
 			}
 
 			/* 选择我们的理由 (5个特色) */
@@ -361,7 +436,7 @@
 	</head>
 	<body>
 		<div id="pageLoading" class="page-loading">
-		    <div class="page-loading-spinner"></div>
+			<div class="page-loading-spinner"></div>
 		</div>
 		<div id="navbar-placeholder"></div>
 		<!-- 轮播图 -->
@@ -392,7 +467,10 @@
 			<div class="section-title">
 				<h3>设计案例</h3><small>不同行业 / 不同规模展台精选</small>
 			</div>
-			<div class="case-grid" id="caseGrid"></div>
+			<!-- <div class="case-grid" id="caseGrid"></div> -->
+			<div class="case-marquee">
+				<div class="case-track" id="caseGrid"></div>
+			</div>
 		</div>
 
 		<!-- 新增：公司文化展厅设计案例 -->
@@ -455,156 +533,380 @@
 		<script>
 			// 案例数据：与 case.html 中的前四个案例保持一致
 			const cases = [{
-					id: 1,
-					img: "images/case/case1-1.jpg",
-					title: "福建农林大学 · 厦门文博会",
-					desc: "红色铸魂，学府育人，红色文化与校园形象共生。"
-				},
-				{
-					id: 2,
-					img: "images/case/case2-1.jpg",
-					title: "酉圆 · 厦门佛具展",
-					desc: "双开口转角位，木格栅背透光，白墙留白，一道圆门引视线入内。"
-				},
-				{
-					id: 3,
-					category: "wenBoHui",
+						// 	id: 1,
+						// 	img: "images/case/case1-1.jpg",
+						// 	title: "福建农林大学 · 厦门文博会",
+						// 	desc: "红色铸魂，学府育人，红色文化与校园形象共生。"
+						// },
+						// {
+						// 	id: 2,
+						// 	img: "images/case/case2-1.jpg",
+						// 	title: "酉圆 · 厦门佛具展",
+						// 	desc: "双开口转角位，木格栅背透光，白墙留白，一道圆门引视线入内。"
+						// },
+						// {
+						// 	id: 3,
+						// 	category: "wenBoHui",
+						// 		size: "medium",
+						// 		built: false,
+						// 		img: "images/case/case3-1.jpg",
+						// 		title: "只兰 · 上海文博会",
+						// 		desc: "米白肌理墙配原木立柱，全台克制留白，体现自然干净的调性。"
+						// },
+						// {
+						// 	id: 5,
+						// 	category: "chaBoHui",
+						// 	size: "small",
+						// 	built: false,
+						// 	img: "images/case/case5-1.jpg",
+						// 	title: "盒气 · 厦门茶博会",
+						// 	desc: "以纯白为基底，品牌红标识点睛，简约而不失格调。"
+						// },
+						id: 1,
+						category: "wenBoHui",
+						size: "large",
+						built: false,
+						img: "images/case/case1-1.jpg",
+						title: "福建农林大学 · 厦门文博会",
+						desc: "红色铸魂，学府育人，红色文化与校园形象共生。"
+					},
+					{
+						id: 2,
+						category: "foju",
+						size: "medium",
+						built: false,
+						img: "images/case/case2-1.jpg",
+						title: "酉圆 · 厦门佛具展",
+						desc: "木格栅背透光，白墙留白，一道圆门引视线入内。"
+					},
+					{
+						id: 3,
+						category: "wenBoHui",
 						size: "medium",
 						built: false,
 						img: "images/case/case3-1.jpg",
 						title: "只兰 · 上海文博会",
 						desc: "米白肌理墙配原木立柱，全台克制留白，体现自然干净的调性。"
-				},
-				{
-					id: 5,
-					category: "chaBoHui",
-					size: "small",
-					built: false,
-					img: "images/case/case5-1.jpg",
-					title: "盒气 · 厦门茶博会",
-					desc: "以纯白为基底，品牌红标识点睛，简约而不失格调。"
-				}
-			];
+					},
+					{
+						id: 4,
+						category: "shicai",
+						size: "medium",
+						built: false,
+						img: "images/case/case4-1.jpg",
+						title: "金山石材 · 厦门石材展",
+						desc: "石材工具行业展位，利用红黑白斜切块面出工业感，硬朗直接。"
+					},
+					{
+						id: 5,
+						category: "chaBoHui",
+						size: "small",
+						built: false,
+						img: "images/case/case5-1.jpg",
+						title: "盒气 · 厦门茶博会",
+						desc: "以纯白为基底，品牌红标识点睛，简约而不失格调。"
+					},
+					{
+						id: 6,
+						category: "foju",
+						size: "small",
+						built: false,
+						img: "images/case/case6-1.jpg",
+						title: "缘起沉香 · 厦门佛具展",
+						desc: "沉香全品类供应链展位，中式屋檐檐口定调东方气质。"
+					},
+					{
+						id: 7,
+						category: "foju",
+						size: "small",
+						built: false,
+						img: "images/case/case7-1.jpg",
+						title: "富貴香業 · 厦门佛具展",
+						desc: "黑底门头配鎏金书法品牌名，四角回纹框出中式边界。"
+					},
+					{
+						id: 8,
+						category: "foju",
+						size: "medium",
+						built: false,
+						img: "images/case/case8-1.jpg",
+						title: "秋盛佛具 · 厦门佛具展",
+						desc: "方正规整，庄重中式，红色为主，凸显传统氛围。"
+					},
+					{
+						id: 9,
+						category: "yaoji",
+						size: "medium",
+						built: false,
+						img: "images/case/case9-1.jpg",
+						title: "锦州华鑫 · 厦门药机展",
+						desc: "工业风机械设备类展台，红白配色，大气稳重。"
+					},
+					{
+						id: 10,
+						category: "foju",
+						size: "medium",
+						built: false,
+						img: "images/case/case10-1.jpg",
+						title: "语香工艺品 · 厦门佛具展",
+						desc: "双开口转角展位，以青蓝色为主，整体氛围雅致清新。"
+					},
+					{
+						id: 11,
+						category: "chaBoHui",
+						size: "medium",
+						built: false,
+						img: "images/case/case11-1.jpg",
+						title: "拙鱼 · 厦门茶博会",
+						desc: "亮草绿色搭配黑色木格栅，视觉冲击力强，简约干净。"
+					},
+					{
+						id: 12,
+						category: "yaoji",
+						size: "medium",
+						built: false,
+						img: "images/case/case12-1.jpg",
+						title: "富阳康华 · 厦门药机展",
+						desc: "科技工业风，整体契合医药机械严谨、可靠的行业气质。"
+					},
+					{
+						id: 13,
+						category: "yaoji",
+						size: "medium",
+						built: false,
+						img: "images/case/case13-1.jpg",
+						title: "南京思沃 · 厦门药机展",
+						desc: "开放式通透布局，品牌信息集中，现代感强，灯光氛围感好。"
+					},
+					{
+						id: 14,
+						category: "yaoji",
+						size: "medium",
+						built: false,
+						img: "images/case/case14-1.jpg",
+						title: "四川新遂 · 厦门药机展",
+						desc: "弧形门头，红白经典配色，简洁大气。"
+					},
+					{
+						id: 15,
+						category: "shicai",
+						size: "small",
+						built: false,
+						img: "images/case/case15-1.jpg",
+						title: "KYNKO · 厦门石材展",
+						desc: "主色深灰搭配橙、白色，对比强烈，硬朗醒目，契合品牌气质。"
+					},
+					{
+						id: 16,
+						category: "foju",
+						size: "small",
+						built: false,
+						img: "images/case/case16-1.jpg",
+						title: "蔡松延国风饰品 · 厦门佛具展",
+						desc: "新中式红金配色，浓郁雅致。"
+					},
+					{
+						id: 17,
+						category: "gongBoHui",
+						size: "large",
+						built: false,
+						img: "images/case/case17-1.jpg",
+						title: "宏泰智能 · 厦门工博会",
+						desc: "造型大气醒目，充满科技感，数字化氛围浓厚。"
+					},
+					{
+						id: 18,
+						category: "yuBoHui",
+						size: "large",
+						built: false,
+						img: "images/case/case18-1.jpg",
+						title: "闽渔汇能 · 福州渔博会",
+						desc: "红白经典配色，醒目清爽。"
+					},
+					{
+						id: 19,
+						category: "gongBoHui",
+						size: "medium",
+						built: false,
+						img: "images/case/case19-1.jpg",
+						title: "精析 · 厦门工博会",
+						desc: "线条简洁，灯光均匀，突出科技、精密、专业的品牌形象。"
+					},
+					{
+						id: 20,
+						category: "yanjing",
+						size: "large",
+						built: false,
+						img: "images/case/case20-1.jpg",
+						title: "摩今眼镜 · 厦门眼镜展",
+						desc: "黑黄配色潮流醒目，打造年轻化、时尚感强的眼镜品牌展台。"
+					},
+					{
+						id: 21,
+						categories: ["yuBoHui", "food"],
+						size: "medium",
+						built: false,
+						img: "images/case/case21-1.jpg",
+						title: "乐福心食品 · 福州渔博会",
+						desc: "方正开放式展台，配色大气喜庆。"
+					},
+					{
+						id: 22,
+						category: "tiBoHui",
+						size: "medium",
+						built: false,
+						img: "images/case/case22-1.jpg",
+						title: "新领域健身器材 · 晋江体博会",
+						desc: "桁架展台，简洁大气。"
+					},
+					{
+						id: 23,
+						category: "yaoji",
+						size: "medium",
+						built: false,
+						img: "images/case/case23-1.jpg",
+						title: "广州标标 · 厦门药机展",
+						desc: "蓝白配色的科技风展台，整体干净专业。",
+					},
+					];
 
-			function renderCases() {
-				const grid = document.getElementById("caseGrid");
-				if (grid) grid.innerHTML = cases.map(c => `
-            <div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
-                <div class="case-img watermark" style="background-image: url('${c.img}');"></div>
-                <div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
-            </div>
-        `).join('');
-			}
+					// function renderCases() {
+					// 	const grid = document.getElementById("caseGrid");
+					// 	if (grid) grid.innerHTML = cases.map(c => `
+     //        <div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
+     //            <div class="case-img watermark" style="background-image: url('${c.img}');"></div>
+     //            <div class="case-info"><h4>${c.title}</h4><p>${c.desc}</p></div>
+     //        </div>
+     //    `).join('');
+					// }
+					//滚动循环案例卡片
+					function renderCases() {
+					    const track = document.getElementById("caseGrid");
+					    if (!track) return;
+					
+					    const cards = cases.map(c => `
+					        <div class="case-card" onclick="location.href='case-detail.html?id=${c.id}'">
+					            <div class="case-img watermark" style="background-image: url('${c.img}');"></div>
+					            <div class="case-info">
+					                <h4>${c.title}</h4>
+					                <p>${c.desc}</p>
+					            </div>
+					        </div>
+					    `).join('');
+					
+					    // 复制一份用于无缝循环
+					    track.innerHTML = cards + cards;
+					}
 
-			// 懒加载背景图片
-			function lazyLoadBackgroundImages(selector) {
-				const images = document.querySelectorAll(selector);
-				const observer = new IntersectionObserver((entries) => {
-					entries.forEach(entry => {
-						if (entry.isIntersecting) {
-							const img = entry.target;
-							const src = img.getAttribute('data-src');
-							if (src) {
-								img.style.backgroundImage = `url('${src}')`;
-								observer.unobserve(img);
-							}
+					// 懒加载背景图片
+					function lazyLoadBackgroundImages(selector) {
+						const images = document.querySelectorAll(selector);
+						const observer = new IntersectionObserver((entries) => {
+							entries.forEach(entry => {
+								if (entry.isIntersecting) {
+									const img = entry.target;
+									const src = img.getAttribute('data-src');
+									if (src) {
+										img.style.backgroundImage = `url('${src}')`;
+										observer.unobserve(img);
+									}
+								}
+							});
+						}, {
+							rootMargin: '100px'
+						});
+						images.forEach(img => observer.observe(img));
+					}
+
+					// (function () {
+					//     const loading = document.getElementById('pageLoading');
+
+					//     function hideLoading() {
+					//         if (!loading) return;
+					//         loading.classList.add('hide');
+					//         setTimeout(() => loading.remove(), 350);
+					//     }
+
+					//     let navReady = false;
+					//         let logoReady = false;
+					//         let firstSlideReady = false;
+
+					//         function tryHide() {
+					//             if (navReady && logoReady && firstSlideReady) {
+					//                 hideLoading();
+					//             }
+					//         }
+
+					//         // 导航注入完成
+					//         window.addEventListener('navReady', () => {
+					//             navReady = true;
+
+					//             const logo = document.querySelector('.main-navbar .logo-area img');
+					//             if (logo) {
+					//                 if (logo.complete && logo.naturalWidth > 0) {
+					//                     logoReady = true;
+					//                 } else {
+					//                     logo.addEventListener('load', () => {
+					//                         logoReady = true;
+					//                         tryHide();
+					//                     });
+					//                     logo.addEventListener('error', () => {
+					//                         logoReady = true; // 图片失败也放行，避免一直卡住
+					//                         tryHide();
+					//                     });
+					//                 }
+					//             } else {
+					//                 logoReady = true;
+					//             }
+					//             tryHide();
+					//         });
+
+					//         // 首屏第一张轮播图背景图加载
+					//         const firstSlide = document.querySelector('.mySwiper .swiper-slide');
+					//         if (firstSlide) {
+					//             const bg = getComputedStyle(firstSlide).backgroundImage;
+					//             const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+
+					//             if (match && match[1]) {
+					//                 const img = new Image();
+					//                 img.onload = () => {
+					//                     firstSlideReady = true;
+					//                     tryHide();
+					//                 };
+					//                 img.onerror = () => {
+					//                     firstSlideReady = true; // 失败也放行
+					//                     tryHide();
+					//                 };
+					//                 img.src = match[1];
+					//             } else {
+					//                 firstSlideReady = true;
+					//             }
+					//         } else {
+					//             firstSlideReady = true;
+					//         }
+
+					//         // 兜底：最多 5 秒强制显示，避免图片太慢一直白屏
+					//         setTimeout(hideLoading, 10000);
+					//     })();
+
+
+					// 轮播图初始化
+					new Swiper('.mySwiper', {
+						loop: true,
+						autoplay: {
+							delay: 8000
+						},
+						pagination: {
+							el: '.swiper-pagination'
+						},
+						navigation: {
+							nextEl: '.swiper-button-next',
+							prevEl: '.swiper-button-prev'
 						}
 					});
-				}, {
-					rootMargin: '100px'
-				});
-				images.forEach(img => observer.observe(img));
-			}
-			
-			// (function () {
-			//     const loading = document.getElementById('pageLoading');
-			
-			//     function hideLoading() {
-			//         if (!loading) return;
-			//         loading.classList.add('hide');
-			//         setTimeout(() => loading.remove(), 350);
-			//     }
-			
-			//     let navReady = false;
-			//         let logoReady = false;
-			//         let firstSlideReady = false;
-			    
-			//         function tryHide() {
-			//             if (navReady && logoReady && firstSlideReady) {
-			//                 hideLoading();
-			//             }
-			//         }
-			    
-			//         // 导航注入完成
-			//         window.addEventListener('navReady', () => {
-			//             navReady = true;
-			    
-			//             const logo = document.querySelector('.main-navbar .logo-area img');
-			//             if (logo) {
-			//                 if (logo.complete && logo.naturalWidth > 0) {
-			//                     logoReady = true;
-			//                 } else {
-			//                     logo.addEventListener('load', () => {
-			//                         logoReady = true;
-			//                         tryHide();
-			//                     });
-			//                     logo.addEventListener('error', () => {
-			//                         logoReady = true; // 图片失败也放行，避免一直卡住
-			//                         tryHide();
-			//                     });
-			//                 }
-			//             } else {
-			//                 logoReady = true;
-			//             }
-			//             tryHide();
-			//         });
-			    
-			//         // 首屏第一张轮播图背景图加载
-			//         const firstSlide = document.querySelector('.mySwiper .swiper-slide');
-			//         if (firstSlide) {
-			//             const bg = getComputedStyle(firstSlide).backgroundImage;
-			//             const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
-			    
-			//             if (match && match[1]) {
-			//                 const img = new Image();
-			//                 img.onload = () => {
-			//                     firstSlideReady = true;
-			//                     tryHide();
-			//                 };
-			//                 img.onerror = () => {
-			//                     firstSlideReady = true; // 失败也放行
-			//                     tryHide();
-			//                 };
-			//                 img.src = match[1];
-			//             } else {
-			//                 firstSlideReady = true;
-			//             }
-			//         } else {
-			//             firstSlideReady = true;
-			//         }
-			    
-			//         // 兜底：最多 5 秒强制显示，避免图片太慢一直白屏
-			//         setTimeout(hideLoading, 10000);
-			//     })();
 
-			
-			// 轮播图初始化
-			new Swiper('.mySwiper', {
-				loop: true,
-				autoplay: {
-					delay: 8000
-				},
-				pagination: {
-					el: '.swiper-pagination'
-				},
-				navigation: {
-					nextEl: '.swiper-button-next',
-					prevEl: '.swiper-button-prev'
-				}
-			});
-
-			renderCases();
-			// 移动端菜单初始化已在 common.js 中完成，无需重复调用
+					renderCases();
+					// 移动端菜单初始化已在 common.js 中完成，无需重复调用
 		</script>
 		<script src="common.js"></script>
 		<script src="load-nav.js"></script>
